@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us | HR Feeds & Supplements</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <img src="Logo copy.png" alt="HR Feeds">
+    <span>HR FEEDS & SUPPLEMENTS</span>
+  </div>
+
+  <!-- Hamburger -->
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="product.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+</header>
+
+
+<section class="contact-hero">
+  <div class="contact-section">
+    <h2>Enquiry Form</h2>
+    <p>Fill the form below and we’ll get back to you shortly.</p>
+
+    <form action="https://formspree.io/f/meerqydv" method="POST" class="contact-form">
+
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+
+      <textarea name="message" placeholder="Your Enquiry" rows="5" required></textarea>
+
+      <input type="hidden" name="_replyto" value="hrfsupplements2021@gmail.com">
+
+      <button type="submit" class="btn">Submit Enquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS POSTER SECTION -->
+<section style="background:linear-gradient(135deg,#0a1f10 0%,#143d22 100%);padding:60px 5%;margin:40px 0;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;text-align:center;">
+      <!-- Card 1 -->
+      <div style="padding:30px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(61,220,132,.2);transition:all 0.3s;">
+        <div style="font-size:48px;margin-bottom:15px;color:#3ddc84;">
+          <i class="fas fa-vials"></i>
+        </div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:10px;">10+ Scientifically<br>Formulated Products</h3>
+        <p style="color:rgba(255,255,255,.7);font-size:14px;line-height:1.6;">Developed through rigorous research &amp; veterinary expertise for maximum effectiveness</p>
+      </div>
+      <!-- Card 2 -->
+      <div style="padding:30px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(61,220,132,.2);transition:all 0.3s;">
+        <div style="font-size:48px;margin-bottom:15px;color:#3ddc84;">
+          <i class="fas fa-map-location-dot"></i>
+        </div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:10px;">Pan Mumbai<br>Distribution Network</h3>
+        <p style="color:rgba(255,255,255,.7);font-size:14px;line-height:1.6;">Quick &amp; reliable delivery across Mumbai ensuring timely access to quality supplements</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- footer  -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Company Info -->
+    <div class="footer-col company-info">
+      <img src="Logo copy.png" alt="HR Feeds & Supplements" class="footer-logo">
+      <p>
+        Trusted manufacturer & marketer of animal nutrition and health
+        supplements with 21+ years of industry experience.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        
+      </ul>
+    </div>
+
+    <!-- Product Categories -->
+    <div class="footer-col">
+      <h4>Product Categories</h4>
+      <ul>
+        <li><a href="product.html#livestock" class="category-btn">Livestock Nutrition</a></li>
+        <li><a href="about.html#poultry" class="category-btn">Poultry</a></li>
+        <li><a href="about.html#aquaculture" class="category-btn">Aquaculture</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p>📍 Vasai East, Maharashtra</p>
+      <p>📞 +91 8756441884</p>
+       <p>
+      <a href="mailto:hrfsupplements2021@gmail.com" class="email-btn">
+       <i class="fas fa-envelope email-icon"></i> hrfsupplements2021@gmail.com
+      </a>
+      </p>
+
+       <div class="footer-social">
+        <a href="https://www.instagram.com/hrfeeds" target="_blank" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+          <a href="https://www.linkedin.com/in/hr-feeds-and-supplements-a0321a3a5/" target="_blank" aria-label="LinkedIn">
+      <i class="fab fa-linkedin"></i>
+      </a>
+        <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 HR Feeds & Supplements. All Rights Reserved.</p>
+  </div>
+</div>
+</footer>
+<script src="script.js"></script>
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/918756441884?text=Hello%20HR%20Feeds,%20I%20want%20more%20information%20about%20your%20products."
+   class="floating-btn whatsapp-float"
+   target="_blank" id="whatsappButton">
+   <i class="fab fa-whatsapp"></i>
+   <span class="btn-text">Chat With Us</span>
+</a>
+
+<!-- Email Floating Button -->
+<a href="mailto:hrfsupplements2021@gmail.com?subject=Enquiry%20from%20Website"
+   class="floating-btn email-float"
+   target="_blank" id="emailButton">
+   <i class="fas fa-envelope"></i>
+   <span class="btn-text">Email Us</span>
+</a>
+
+<!-- PDF Download Floating Button -->
+<a href="product-catalog.pdf" 
+   class="floating-btn pdf-float" 
+   download 
+   id="pdfButton">
+   <i class="fas fa-file-pdf"></i>
+   <span class="btn-text">Download PDF</span>
+</a>
+
+</body>
+</html>

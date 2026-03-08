@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HR Feeds & Supplements | Animal Nutrition Experts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & VARS ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --g1:#0b2a17;--g2:#143d22;--g3:#1e5c33;
+  --accent:#3ddc84;--accent2:#f0c040;--accent3:#ff6b35;
+  --white:#fff;--off:#f4f8f5;--gray:#8a9e90;
+  --dark:#0a1f10;--card:#fff;
+  --r1:18px;--r2:28px;--r3:40px;
+  --sh1:0 4px 20px rgba(0,0,0,.08);
+  --sh2:0 12px 48px rgba(0,0,0,.14);
+  --sh3:0 24px 80px rgba(0,0,0,.22);
+  --trans:.35s cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#2a3d2f;overflow-x:hidden;line-height:1.65}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--g1)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--dark);display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-inner{text-align:center}
+.loader-ring{width:60px;height:60px;border:3px solid rgba(61,220,132,.2);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 16px}
+.loader-text{font-family:'Playfair Display',serif;color:var(--accent);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== NAV ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 32px;height:72px;display:flex;align-items:center;justify-content:space-between;transition:background var(--trans),box-shadow var(--trans),height var(--trans)}
+.nav.scrolled{background:rgba(10,31,16,.97);backdrop-filter:blur(16px);box-shadow:0 2px 30px rgba(0,0,0,.3);height:60px}
+.nav-logo{display:flex;align-items:center;gap:14px;cursor:pointer;transition:all var(--trans)}
+.nav-logo:hover{transform:translateY(-2px)}
+.nav-logo-mark{width:46px;height:46px;background:linear-gradient(135deg,var(--accent),#27a85a);border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;color:#fff;font-size:16px;box-shadow:0 6px 20px rgba(61,220,132,.35),inset 0 1px 1px rgba(255,255,255,.15);transition:all var(--trans);border:1px solid rgba(255,255,255,.1);flex-shrink:0}
+.nav-logo:hover .nav-logo-mark{transform:rotate(-3deg) scale(1.08);box-shadow:0 10px 30px rgba(61,220,132,.45),inset 0 1px 1px rgba(255,255,255,.15)}
+.nav-logo-text{font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:#fff;line-height:1.25;letter-spacing:-.3px}
+.nav-logo-text span{display:block;font-size:10px;color:rgba(255,255,255,.6);font-weight:500;letter-spacing:1.2px;text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-link{color:rgba(255,255,255,.75);font-size:14px;font-weight:500;padding:8px 18px;border-radius:50px;transition:all var(--trans);position:relative}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(61,220,132,.15)}
+.nav-link.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;background:var(--accent);border-radius:50%}
+.nav-cta{background:var(--accent);color:var(--dark)!important;font-weight:700!important;padding:8px 22px!important;border-radius:50px;transition:all var(--trans)!important}
+.nav-cta:hover{background:#fff!important;transform:translateY(-2px);box-shadow:0 6px 20px rgba(61,220,132,.4)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:8px;cursor:pointer}
+.hamburger span{width:24px;height:2px;background:#fff;border-radius:2px;transition:var(--trans);display:block}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--g1);z-index:998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;visibility:hidden;transition:all var(--trans);transform:scale(1.05)}
+.mobile-menu.open{opacity:1;visibility:visible;transform:scale(1)}
+.mobile-menu .nav-link{font-size:26px;font-family:'Playfair Display',serif;font-weight:700;padding:14px 40px;border-radius:16px}
+
+/* ===== PAGE SYSTEM ===== */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ===== FLOATING BTNS ===== */
+.fab-group{position:fixed;right:20px;bottom:20px;z-index:800;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fab{width:50px;height:50px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;cursor:pointer;transition:all var(--trans);box-shadow:var(--sh2);position:relative}
+.fab:hover{transform:scale(1.15) translateY(-3px)}
+.fab-wa{background:#25D366;animation:pulse-wa 2.5s infinite}
+.fab-em{background:#0078d4}
+.fab-pd{background:#e53935}
+@keyframes pulse-wa{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}60%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+.fab-label{position:absolute;right:62px;background:rgba(10,31,16,.9);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.fab:hover .fab-label{opacity:1}
+
+/* ===== SECTION LABELS ===== */
+.section-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(61,220,132,.12);border:1px solid rgba(61,220,132,.3);color:var(--accent);font-size:11px;font-weight:700;padding:5px 14px;border-radius:50px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,44px);font-weight:800;color:#0a1f10;line-height:1.15;margin-bottom:14px}
+.section-title span{color:var(--accent)}
+.section-sub{color:var(--gray);font-size:15px;line-height:1.75;max-width:560px}
+
+/* ===== BTN ===== */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 28px;border-radius:50px;font-weight:600;font-size:14px;border:none;transition:all var(--trans);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-green{background:var(--accent);color:var(--dark);box-shadow:0 6px 24px rgba(61,220,132,.35)}
+.btn-green:hover{background:#fff;transform:translateY(-3px);box-shadow:0 10px 32px rgba(61,220,132,.4)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn-outline:hover{background:rgba(255,255,255,.12);border-color:#fff;transform:translateY(-2px)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:hover{background:var(--g3);transform:translateY(-2px)}
+
+/* ===== FOOTER ===== */
+.footer{background:#080f0a;color:#8a9e90;padding:72px 5% 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;max-width:1200px;margin:0 auto;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-brand p{font-size:13px;line-height:1.8;color:#6a7e6e;max-width:260px;margin-top:0}
+.footer-brand-name{font-family:'Times New Roman',Georgia,serif;font-size:18px;font-weight:800;color:#fff;margin:0}
+.footer-brand-name span{color:var(--accent)}
+.footer-col h5{font-family:'Playfair Display',serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.footer-col a{display:block;font-size:13px;color:#6a7e6e;padding:5px 0;transition:color var(--trans)}
+.footer-col a:hover{color:var(--accent)}
+.footer-col .contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:13px}
+.footer-col .contact-item i{color:var(--accent);margin-top:3px;width:14px;flex-shrink:0}
+.footer-social{display:flex;gap:10px;margin-top:20px}
+.footer-social a{width:36px;height:36px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#6a7e6e;font-size:15px;transition:all var(--trans)}
+.footer-social a:hover{background:var(--accent);border-color:var(--accent);color:var(--dark);transform:translateY(-3px)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 0;display:flex;align-items:center;justify-content:space-between}
+.footer-bottom p{font-size:12px;color:#3d4f41}
+
+/* ===== ANIMATIONS ===== */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal.from-left{transform:translateX(-40px)}
+.reveal.from-right{transform:translateX(40px)}
+.reveal.visible{opacity:1;transform:translate(0)}
+.stagger-1{transition-delay:.1s}
+.stagger-2{transition-delay:.2s}
+.stagger-3{transition-delay:.3s}
+.stagger-4{transition-delay:.4s}
+.stagger-5{transition-delay:.5s}
+
+/* ==================== HOME PAGE ==================== */
+
+/* HERO */
+.hero{min-height:100vh;background:var(--dark);position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 140% 90% at 80% 60%,rgba(30,92,51,.55) 0%,transparent 60%),radial-gradient(ellipse at 0% 100%,rgba(61,220,132,.07) 0%,transparent 50%)}
+.hero-overlay{position:absolute;inset:0}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(61,220,132,.15) 1px,transparent 1px);background-size:32px 32px;opacity:.4}
+.hero-glow{position:absolute;right:-200px;top:50%;transform:translateY(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(61,220,132,.12) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:100px 5% 80px;display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;width:100%}
+.hero-left{}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.25);color:var(--accent);font-size:11px;font-weight:700;padding:6px 16px;border-radius:50px;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;animation:fadeDown .8s both .2s}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5.5vw,68px);font-weight:800;color:#fff;line-height:1.08;margin-bottom:20px;animation:fadeUp .9s both .4s}
+.hero-h1 .line-accent{color:var(--accent);display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-para{font-size:16px;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:34px;max-width:480px;animation:fadeUp .9s both .55s}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;animation:fadeUp .9s both .7s}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:18px;overflow:hidden;animation:fadeUp .9s both .85s}
+.hstat{background:rgba(255,255,255,.04);padding:18px 14px;text-align:center}
+.hstat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--accent);line-height:1}
+.hstat-lbl{font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.hero-right{animation:fadeUp 1s both .6s}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);border-radius:28px;padding:32px;position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.hero-card-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:20px}
+.hero-contact-list{display:flex;flex-direction:column;gap:14px}
+.hcl-item{display:flex;align-items:center;gap:14px;padding:12px 16px;background:rgba(255,255,255,.05);border-radius:14px;transition:background var(--trans)}
+.hcl-item:hover{background:rgba(61,220,132,.08)}
+.hcl-icon{width:40px;height:40px;background:rgba(61,220,132,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:16px;flex-shrink:0}
+.hcl-text{font-size:13px;color:rgba(255,255,255,.9)}
+.hcl-label{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.hcl-text a{color:var(--accent)}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.3);font-size:11px;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.hero-scroll i{font-size:18px}
+
+/* AQUA ANIMATED LINES */
+.aqua-waves{position:absolute;bottom:0;left:0;right:0;height:120px;pointer-events:none}
+.aqua-wave{position:absolute;bottom:0;left:-50%;width:200%;height:80px;border-radius:50%;border:1px solid rgba(0,180,255,.12);animation:wave-anim var(--wd,8s) var(--wdelay,0s) linear infinite}
+@keyframes wave-anim{0%{transform:translateX(0) scaleY(1)}50%{transform:translateX(5%) scaleY(1.08)}100%{transform:translateX(0) scaleY(1)}}
+/* POULTRY ANIMATED ELEMENTS */
+.poultry-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.poultry-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,165,0,.1);animation:ring-expand var(--rd,12s) var(--rdelay,0s) infinite ease-in-out}
+@keyframes ring-expand{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.08);opacity:.15}}
+.hero-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-particle{position:absolute;border-radius:50%;background:var(--accent);opacity:0;animation:particle-float var(--pd,10s) var(--delay,0s) infinite ease-in-out}
+@keyframes particle-float{0%{opacity:0;transform:translateY(100px) scale(0)}20%{opacity:.3}80%{opacity:.15}100%{opacity:0;transform:translateY(-200px) scale(1.5)}}
+.why-section{padding:96px 5%;background:#fff}
+.why-inner{max-width:1200px;margin:0 auto}
+.why-header{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:64px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.why-card{background:var(--off);border-radius:24px;padding:32px;transition:all var(--trans);border:2px solid transparent;position:relative;overflow:hidden}
+.why-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(61,220,132,.04),transparent);opacity:0;transition:opacity var(--trans)}
+.why-card:hover{border-color:var(--accent);background:#fff;box-shadow:var(--sh2);transform:translateY(-6px)}
+.why-card:hover::after{opacity:1}
+.why-icon{width:56px;height:56px;background:linear-gradient(135deg,rgba(61,220,132,.15),rgba(61,220,132,.05));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;transition:all var(--trans)}
+.why-card:hover .why-icon{background:linear-gradient(135deg,var(--accent),#27a85a);color:#fff;transform:scale(1.1)}
+.why-card h3{font-family:"Google Sans",Arial,sans-serif;font-size:18px;font-weight:700;color:#0a1f10;margin-bottom:10px}
+.why-card p{font-size:14px;color:var(--gray);line-height:1.75}
+.why-tag{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+
+/* CATEGORIES */
+.cat-section{padding:96px 5%;background:var(--dark);position:relative;overflow:hidden}
+.cat-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(61,220,132,.1),transparent 60%)}
+.cat-inner{max-width:1200px;margin:0 auto}
+.cat-header{text-align:center;margin-bottom:64px}
+.cat-header .section-title{color:#fff}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:28px;overflow:hidden}
+.cat-card{background:rgba(255,255,255,.04);padding:48px 36px;border:1px solid rgba(255,255,255,.07);transition:all var(--trans);cursor:pointer;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:0;background:linear-gradient(180deg,rgba(61,220,132,.12),transparent);transition:height .4s}
+.cat-card:hover::before{height:100%}
+.cat-card:hover{background:rgba(61,220,132,.08);border-color:rgba(61,220,132,.2);transform:translateY(-4px)}
+.cat-emoji{font-size:52px;margin-bottom:20px;display:block;transition:transform var(--trans);filter:drop-shadow(0 4px 12px rgba(0,0,0,.3));color:#ffffff}
+.cat-card:hover .cat-emoji{transform:scale(1.18) rotate(-6deg)}
+.cat-card h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:12px}
+.cat-card p{font-size:14px;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:20px}
+.cat-link{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:13px;font-weight:600;transition:gap var(--trans)}
+.cat-card:hover .cat-link{gap:14px}
+.cat-count{font-family:'Playfair Display',serif;font-size:72px;font-weight:800;color:rgba(255,255,255,.03);position:absolute;bottom:20px;right:24px;line-height:1}
+
+/* TESTIMONIAL STRIP */
+.trust-strip{background:var(--accent);padding:28px 5%;overflow:hidden}
+.trust-track{display:flex;gap:56px;animation:marquee 22s linear infinite;white-space:nowrap}
+.trust-item{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:700;font-size:14px;color:var(--dark);flex-shrink:0}
+.trust-item i{font-size:16px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ==================== PRODUCTS PAGE ==================== */
+.products-hero{background:var(--dark);padding:130px 5% 80px;position:relative;overflow:hidden}
+.products-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 100% 50%,rgba(61,220,132,.15),transparent 60%)}
+.ph-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px;position:relative;z-index:1}
+.ph-title{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,60px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px}
+.ph-title span{color:var(--accent)}
+.ph-sub{color:rgba(255,255,255,.55);font-size:16px;max-width:480px;line-height:1.7}
+.ph-badge{font-family:'Playfair Display',serif;font-size:clamp(60px,10vw,120px);font-weight:800;color:rgba(61,220,132,.08);line-height:1}
+
+.products-body{max-width:1200px;margin:0 auto;padding:72px 5%;background:linear-gradient(135deg,#f9fcfb 0%,#f4f8f5 50%,#eff5f1 100%);border-radius:28px 28px 0 0}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:48px;padding-bottom:32px;border-bottom:2px solid rgba(61,220,132,.15)}
+.filter-btn{padding:9px 22px;border-radius:50px;font-size:13px;font-weight:600;border:2px solid #e4ece6;background:#fff;color:var(--gray);transition:all var(--trans);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.filter-btn:hover,.filter-btn.active{background:var(--accent);color:var(--dark);border-color:var(--accent)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.prod-card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--sh1);border:2px solid #f0f5f1;transition:all var(--trans);cursor:pointer}
+.prod-card:hover{transform:translateY(-8px);box-shadow:var(--sh3);border-color:var(--accent)}
+.prod-img-wrap{height:200px;background:linear-gradient(135deg,oklab(100% 0 -0.00011),#ffffff);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.prod-img-wrap img{height:160px;width:auto;object-fit:contain;transition:transform .4s}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.08)}
+.prod-img-placeholder{font-size:64px;transition:transform .4s}
+.prod-card:hover .prod-img-placeholder{transform:scale(1.1)}
+.prod-badge{position:absolute;top:12px;right:12px;background:var(--accent);color:var(--dark);font-size:10px;font-weight:700;padding:4px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:1px}
+.prod-body{padding:20px}
+.prod-tag{font-size:10px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.prod-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#0a1f10;margin-bottom:8px;line-height:1.3}
+.prod-preview{font-size:12px;color:var(--gray);line-height:1.6;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod-footer{display:flex;align-items:center;justify-content:space-between}
+.prod-pack{font-size:11px;color:var(--gray);display:flex;align-items:center;gap:4px}
+.prod-view{width:34px;height:34px;background:var(--off);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:14px;transition:all var(--trans)}
+.prod-card:hover .prod-view{background:var(--accent);color:var(--dark)}
+
+/* PRODUCT MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(8,15,10,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .35s}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal-box{background:#fff;border-radius:32px;max-width:900px;width:100%;max-height:90vh;overflow:hidden;display:flex;transform:scale(.94) translateY(20px);transition:transform .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 40px 120px rgba(0,0,0,.4)}
+.modal-overlay.open .modal-box{transform:scale(1) translateY(0)}
+.modal-img-panel{width:320px;flex-shrink:0;background:linear-gradient(135deg,lab(100% 0.01 -0.01),#ffffff);display:flex;align-items:center;justify-content:center;padding:40px 24px;position:relative}
+.modal-img-panel img{max-height:280px;width:auto;object-fit:contain}
+.modal-img-placeholder{font-size:100px}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;background:rgba(0,0,0,.08);border-radius:50%;border:none;font-size:16px;color:#555;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--trans)}
+.modal-close:hover{background:var(--dark);color:#fff}
+.modal-info{flex:1;overflow-y:auto;padding:40px}
+.modal-info::-webkit-scrollbar{width:4px}
+.modal-info::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+.modal-category{display:inline-block;background:rgba(61,220,132,.12);color:var(--accent);font-size:10px;font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.modal-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:#0a1f10;margin-bottom:20px;line-height:1.2}
+.modal-tabs{display:flex;gap:6px;margin-bottom:24px;padding-bottom:24px;border-bottom:2px solid var(--off)}
+.mtab{padding:7px 18px;border-radius:50px;font-size:13px;font-weight:600;border:none;background:var(--off);color:var(--gray);cursor:pointer;transition:all var(--trans);font-family:'Plus Jakarta Sans',sans-serif}
+.mtab.active{background:var(--accent);color:var(--dark)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.modal-section{margin-bottom:20px}
+.modal-section h4{font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.modal-section p,.modal-section li{font-size:14px;color:#3d4f41;line-height:1.75}
+.modal-section ul{display:flex;flex-direction:column;gap:4px}
+.modal-section li::before{content:'✓ ';color:var(--accent);font-weight:700}
+.modal-pack{display:inline-flex;align-items:center;gap:8px;background:var(--off);border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600;color:#0a1f10}
+.modal-pack i{color:var(--accent)}
+.modal-nav{display:flex;gap:10px;margin-top:28px;padding-top:24px;border-top:2px solid var(--off)}
+.modal-nav-btn{flex:1;padding:11px;border-radius:14px;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all var(--trans);display:flex;align-items:center;justify-content:center;gap:8px}
+.modal-nav-prev{background:var(--off);color:#3d4f41}
+.modal-nav-prev:hover{background:#dde8df}
+.modal-nav-next{background:var(--accent);color:var(--dark)}
+.modal-nav-next:hover{background:#27a85a;color:#fff}
+
+/* ==================== CATEGORY / AQUACULTURE PAGE ==================== */
+.aqua-hero{min-height:60vh;background:linear-gradient(135deg,#030d1a,#051830,#0a2540);position:relative;overflow:hidden;display:flex;align-items:center;padding:120px 5% 80px}
+.aqua-hero-bg{display:none}
+.aqua-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 60%,rgba(0,150,255,.18),transparent 60%)}
+.aqua-bubbles{position:absolute;inset:0;pointer-events:none}
+.bubble{position:absolute;border-radius:50%;background:rgba(0,180,255,.08);border:1px solid rgba(0,180,255,.12);animation:float-up var(--dur,8s) var(--delay,0s) infinite ease-in-out}
+@keyframes float-up{0%,100%{transform:translateY(0) scale(1);opacity:.5}50%{transform:translateY(-40px) scale(1.05);opacity:1}}
+.aqua-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%}
+.aqua-inner .section-title{color:#fff;font-size:clamp(32px,5vw,58px)}
+.aqua-inner .section-title span{color:#4de0ff}
+.aqua-inner .section-badge{background:rgba(0,180,255,.12);border-color:rgba(0,180,255,.3);color:#4de0ff}
+.aqua-sub{color:rgba(255,255,255,.55);font-size:16px;max-width:500px;line-height:1.75;margin-bottom:28px}
+
+.aqua-products{max-width:1200px;margin:0 auto;padding:72px 5%}
+.aqua-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}
+.aqua-header h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#0a1f10}
+.aqua-count{font-size:13px;color:var(--gray);background:var(--off);padding:6px 16px;border-radius:50px}
+
+.dna-card{background:#fff;border-radius:24px;border:2px solid #eff4f0;padding:32px;margin-bottom:20px;display:grid;grid-template-columns:1fr 220px;gap:32px;transition:all var(--trans);position:relative;overflow:hidden}
+.dna-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:transparent;transition:background var(--trans);border-radius:4px 0 0 4px}
+.dna-card:hover{border-color:rgba(61,220,132,.3);box-shadow:var(--sh2);transform:translateX(4px)}
+.dna-card:hover::before{background:var(--accent)}
+.dna-cat-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(61,220,132,.1);color:var(--accent);font-size:10px;font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+.dna-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#0a1f10;margin-bottom:6px;line-height:1.2}
+.dna-subtitle{font-size:13px;color:var(--accent);font-weight:500;margin-bottom:18px}
+.dna-info h4{font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.dna-info p,.dna-info li{font-size:13px;color:#4a5e50;line-height:1.7}
+.dna-info{margin-bottom:16px}
+.dna-info ul{display:flex;flex-direction:column;gap:3px}
+.dna-info li::before{content:'✓ ';color:var(--accent);font-weight:700}
+.dna-right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.dna-pack-box{background:var(--off);border-radius:18px;padding:20px;text-align:center;width:100%}
+.dna-pack-box h4{font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.dna-pack-box p{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#0a1f10}
+.dna-enquire{width:100%;padding:11px;background:var(--accent);color:var(--dark);border:none;border-radius:14px;font-weight:700;font-size:13px;cursor:pointer;transition:all var(--trans);font-family:'Plus Jakarta Sans',sans-serif}
+.dna-enquire:hover{background:var(--dark);color:#fff;transform:scale(1.02)}
+
+/* Aqua themed overrides */
+.aqua-page .dna-cat-badge{background:rgba(0,180,255,.1);color:#0abfe0;border:1px solid rgba(0,180,255,.2)}
+.aqua-page .dna-card:hover::before{background:#0abfe0}
+.aqua-page .dna-enquire{background:#0abfe0;color:#fff}
+.aqua-page .dna-enquire:hover{background:#0080a8}
+
+/* Poultry page */
+.poultry-hero{min-height:60vh;background:linear-gradient(135deg,#1a0a00,#2d1200,#3d1a00);position:relative;overflow:hidden;display:flex;align-items:center;padding:120px 5% 80px}
+.poultry-hero-bg{display:none}
+.poultry-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,140,0,.22),transparent 60%)}
+.poultry-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%}
+.poultry-inner .section-title{color:#fff}
+.poultry-inner .section-title span{color:#ffb347}
+.poultry-inner .section-badge{background:rgba(255,140,0,.12);border-color:rgba(255,140,0,.3);color:#ffb347}
+.poultry-inner .section-sub{color:rgba(255,255,255,.55)}
+
+.poultry-page .dna-cat-badge{background:rgba(255,140,0,.1);color:#e07800;border:1px solid rgba(255,140,0,.2)}
+.poultry-page .dna-card:hover::before{background:#ffb347}
+.poultry-page .dna-enquire{background:#f0a500;color:#fff}
+.poultry-page .dna-enquire:hover{background:#c07800}
+
+/* ==================== ABOUT PAGE ==================== */
+.about-hero{min-height:65vh;background:var(--dark);position:relative;overflow:hidden;display:flex;align-items:center;padding:120px 5% 80px}
+.about-hero-bg{display:none}
+.about-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(14,50,28,.9) 0%,rgba(10,31,16,1) 100%)}
+.about-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(61,220,132,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(61,220,132,.04) 1px,transparent 1px);background-size:48px 48px;opacity:.5}
+.about-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%}
+.about-inner .section-title{color:#fff;font-size:clamp(32px,5vw,56px)}
+.about-inner .section-badge{display:block;margin-bottom:12px}
+
+.about-main{max-width:1200px;margin:0 auto;padding:80px 5%}
+.about-story{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:80px}
+.about-story-text h2{font-family:'Playfair Display',serif;font-size:32px;font-weight:800;color:#0a1f10;line-height:1.2;margin-bottom:20px}
+.about-story-text h2 span{color:var(--accent)}
+.about-story-text p{font-size:15px;color:#4a5e50;line-height:1.85;margin-bottom:16px}
+.about-story-visual{background:linear-gradient(135deg,var(--dark),var(--g3));border-radius:32px;padding:48px;position:relative;overflow:hidden}
+.about-story-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(61,220,132,.2),transparent 60%)}
+.about-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative;z-index:1}
+.about-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:24px;text-align:center}
+/* ABOUT PRODUCT COLLAGE */
+.about-collage{width:100%}
+.about-collage-inner{background:linear-gradient(145deg,var(--dark),var(--g2));border-radius:28px;padding:32px;position:relative;overflow:hidden;border:1px solid rgba(61,220,132,.12)}
+.about-collage-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(61,220,132,.15),transparent 60%)}
+.about-collage-inner::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(61,220,132,.08) 1px,transparent 1px);background-size:24px 24px;opacity:.5}
+.ac-badge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;background:rgba(61,220,132,.12);border:1px solid rgba(61,220,132,.25);color:var(--accent);font-size:11px;font-weight:700;padding:7px 16px;border-radius:50px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px}
+.ac-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:14px;margin-bottom:20px}
+.ac-large{grid-row:span 2}
+.ac-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px 12px;text-align:center;transition:all var(--trans);cursor:pointer}
+.ac-item:hover{background:rgba(61,220,132,.08);border-color:rgba(61,220,132,.25);transform:translateY(-4px)}
+.ac-item img{height:90px;width:auto;object-fit:contain;margin:0 auto 8px;transition:transform .4s;display:block}
+.ac-large img{height:160px}
+.ac-item:hover img{transform:scale(1.08)}
+.ac-item-label{font-size:10px;color:rgba(255,255,255,.45);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.ac-footer{position:relative;z-index:1;display:flex;gap:20px;justify-content:center;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+.ac-footer span{font-size:12px;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:6px;font-weight:600}
+.ac-footer i{color:var(--accent)}
+/* ABOUT STATS ROW */
+.about-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--dark);border-radius:24px;overflow:hidden;margin-top:72px}
+.about-stat-card{background:rgba(255,255,255,.04);padding:40px 24px;text-align:center;position:relative;transition:background var(--trans)}
+.about-stat-card:hover{background:rgba(61,220,132,.08)}
+.about-stat-card::after{content:'';position:absolute;right:0;top:20%;bottom:20%;width:1px;background:rgba(255,255,255,.08)}
+.about-stat-card:last-child::after{display:none}
+.about-stat-n{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--accent);line-height:1;display:inline-block}
+.about-stat-plus{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--accent);vertical-align:super}
+.about-stat-l{font-size:12px;color:rgba(255,255,255,.45);margin-top:8px;text-transform:uppercase;letter-spacing:1.5px}
+/* ABOUT PRODUCTS SHOWCASE */
+.about-products-section{padding:96px 5%;background:var(--off)}
+.about-products-inner{max-width:1200px;margin:0 auto}
+.about-products-header{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.about-prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.about-prod-item{background:#fff;border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:var(--sh1);border:2px solid transparent;transition:all var(--trans)}
+.about-prod-item:hover{border-color:var(--accent);transform:translateY(-6px);box-shadow:var(--sh2)}
+.api-img{height:160px;background:linear-gradient(135deg,#ffffff,#ffffff);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.api-img img{height:130px;width:auto;object-fit:contain;transition:transform .4s}
+.about-prod-item:hover .api-img img{transform:scale(1.08)}
+.api-label{padding:12px 14px;font-size:12px;font-weight:600;color:#2a3d2f;text-align:center;line-height:1.3}
+/* PILLAR ICON */
+.pillar-icon{font-size:32px;margin-bottom:10px;display:block}
+.about-stat-n{font-family:'Playfair Display',serif;font-size:42px;font-weight:800;color:var(--accent);line-height:1}
+.about-stat-l{font-size:12px;color:rgba(255,255,255,.55);margin-top:6px;text-transform:uppercase;letter-spacing:1px}
+
+.about-pillars{background:var(--off);padding:80px 5%}
+.about-pillars-inner{max-width:1200px;margin:0 auto}
+.pillars-header{text-align:center;margin-bottom:56px}
+.pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pillar-card{background:#fff;border-radius:24px;padding:36px;box-shadow:var(--sh1);border:2px solid transparent;transition:all var(--trans)}
+.pillar-card:hover{border-color:var(--accent);transform:translateY(-8px);box-shadow:var(--sh2)}
+.pillar-num{font-family:'Playfair Display',serif;font-size:56px;font-weight:800;color:rgba(61,220,132,.12);line-height:1;margin-bottom:8px}
+.pillar-card h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:#0a1f10;margin-bottom:12px}
+.pillar-card p{font-size:14px;color:var(--gray);line-height:1.8}
+
+/* ==================== CONTACT PAGE ==================== */
+.contact-hero{min-height:50vh;background:var(--dark);position:relative;overflow:hidden;display:flex;align-items:center;padding:120px 5% 72px}
+.contact-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%}
+.contact-inner .section-title{color:#fff}
+
+.contact-main{max-width:1200px;margin:0 auto;padding:72px 5%}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact-info-section h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:#0a1f10;margin-bottom:8px}
+.contact-info-section > p{font-size:14px;color:var(--gray);line-height:1.75;margin-bottom:32px}
+.cinfo-items{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
+.cinfo-item{display:flex;align-items:flex-start;gap:16px;padding:18px;background:var(--off);border-radius:16px;transition:all var(--trans);border:2px solid transparent}
+.cinfo-item:hover{border-color:var(--accent);background:#fff;box-shadow:var(--sh1)}
+.cinfo-icon{width:44px;height:44px;background:rgba(61,220,132,.12);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--accent);flex-shrink:0;transition:all var(--trans)}
+.cinfo-item:hover .cinfo-icon{background:var(--accent);color:var(--dark)}
+.cinfo-label{font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:3px}
+.cinfo-val{font-size:14px;color:#3d4f41;font-weight:500}
+.cinfo-val a{color:#3d4f41;transition:color var(--trans)}
+.cinfo-val a:hover{color:var(--accent)}
+.contact-socials{display:flex;gap:10px}
+.cs-link{width:44px;height:44px;background:var(--off);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gray);transition:all var(--trans);border:2px solid transparent}
+.cs-link:hover{border-color:var(--accent);background:rgba(61,220,132,.08);color:var(--accent);transform:translateY(-3px)}
+
+.contact-form-box{background:#fff;border-radius:28px;padding:40px;box-shadow:var(--sh2);border:2px solid var(--off)}
+.contact-form-box h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:#0a1f10;margin-bottom:6px}
+.contact-form-box > p{font-size:13px;color:var(--gray);margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{margin-bottom:16px;position:relative}
+.form-label{font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;display:block}
+.form-input{width:100%;padding:13px 16px;border:2px solid #e4ece6;border-radius:14px;font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;color:#2a3d2f;background:var(--off);transition:all var(--trans);outline:none}
+.form-input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(61,220,132,.1)}
+textarea.form-input{resize:vertical;min-height:120px}
+.form-submit{width:100%;padding:15px;background:var(--dark);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;transition:all var(--trans);font-family:'Playfair Display',serif;display:flex;align-items:center;justify-content:center;gap:10px}
+.form-submit:hover{background:var(--g3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.form-success{display:none;text-align:center;padding:40px 20px;color:var(--accent)}
+.form-success i{font-size:48px;margin-bottom:16px;display:block}
+.form-success h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:#0a1f10;margin-bottom:8px}
+.form-success p{color:var(--gray);font-size:14px}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:1100px){
+  .hero-content{grid-template-columns:1fr;max-width:680px}
+  .hero-right{display:none}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .about-story{grid-template-columns:1fr}
+}
+@media(max-width:780px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .why-header{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .contact-layout{grid-template-columns:1fr}
+  .about-story{grid-template-columns:1fr}
+  .pillars-grid{grid-template-columns:1fr}
+  .dna-card{grid-template-columns:1fr}
+  .dna-right{flex-direction:row;align-items:stretch}
+  .modal-box{flex-direction:column;max-height:95vh}
+  .modal-img-panel{width:100%;height:180px;flex-shrink:0}
+  .products-hero .ph-inner{flex-direction:column;align-items:flex-start}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .footer-grid{grid-template-columns:1fr}
+  .fab-label{display:none}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-ring"></div>
+    <div class="loader-text">HR Feeds</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-mark"><img src="Logo copy.png" alt="HR Feeds" style="width:100%;height:100%;object-fit:contain;border-radius:12px"></div>
+    <div class="nav-logo-text">HR Feeds &amp; Supplements<span>Animal Nutrition Experts</span></div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" onclick="showPage('home')" href="#">Home</a>
+    <a class="nav-link" onclick="showPage('products')" href="#">Livestock</a>
+    <a class="nav-link" onclick="showPage('poultry')" href="#">Poultry</a>
+    <a class="nav-link" onclick="showPage('aqua')" href="#">Aquaculture</a>
+    <a class="nav-link" onclick="showPage('about')" href="#">About</a>
+    <a class="nav-link nav-cta" onclick="showPage('contact')" href="#">Contact Us</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a class="nav-link" onclick="showPage('home');toggleMobile()" href="#">Home</a>
+  <a class="nav-link" onclick="showPage('products');toggleMobile()" href="#">Livestock Products</a>
+  <a class="nav-link" onclick="showPage('poultry');toggleMobile()" href="#">Poultry Products</a>
+  <a class="nav-link" onclick="showPage('aqua');toggleMobile()" href="#">Aquaculture</a>
+  <a class="nav-link" onclick="showPage('about');toggleMobile()" href="#">About</a>
+  <a class="nav-link nav-cta" onclick="showPage('contact');toggleMobile()" href="#">Contact Us</a>
+</div>
+
+<!-- ======================== HOME PAGE ======================== -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-eyebrow"><i class="fas fa-seedling"></i> Trusted Since 2021</div>
+        <h1 class="hero-h1">
+          HR<br>FEEDS,<br>
+          <span class="line-accent">& SUPPLIMENTS</span>
+        </h1>
+        <p class="hero-para">Research-backed animal nutrition &amp; health supplements. 21+ years of manufacturing excellence serving livestock, poultry &amp; aquaculture across India.</p>
+        <div class="hero-actions">
+          <button class="btn btn-green" onclick="showPage('products')"><i class="fas fa-box-open"></i> Explore Products</button>
+          <button class="btn btn-outline" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Get in Touch</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="hstat-num">21+</div><div class="hstat-lbl">Years</div></div>
+          <div class="hstat"><div class="hstat-num">50+</div><div class="hstat-lbl">Products</div></div>
+          <div class="hstat"><div class="hstat-num">3</div><div class="hstat-lbl">Categories</div></div>
+          <div class="hstat"><div class="hstat-num">Pan</div><div class="hstat-lbl">Mumbai</div></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-title">📍 Reach Us Anytime</div>
+          <div class="hero-contact-list">
+            <div class="hcl-item">
+              <div class="hcl-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="hcl-text"><div class="hcl-label">Address</div>Parmar Industrial Estate, Vasai East – 401208, Maharashtra</div>
+            </div>
+            <div class="hcl-item">
+              <div class="hcl-icon"><i class="fas fa-phone"></i></div>
+              <div class="hcl-text"><div class="hcl-label">Phone</div><a href="tel:+918756441884">+91 8756441884</a></div>
+            </div>
+            <div class="hcl-item">
+              <div class="hcl-icon"><i class="fas fa-envelope"></i></div>
+              <div class="hcl-text"><div class="hcl-label">Email</div><a href="mailto:hrfsupplements2021@gmail.com">hrfsupplements2021@gmail.com</a></div>
+            </div>
+            <div class="hcl-item">
+              <div class="hcl-icon"><i class="fas fa-clock"></i></div>
+              <div class="hcl-text"><div class="hcl-label">Hours</div>Mon – Sat: 9:00 AM – 6:00 PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll"><i class="fas fa-chevron-down"></i> Scroll</div>
+  </section>
+
+  <!-- WHY US SLIDER -->
+  <section class="why-section">
+    <div class="why-inner">
+      <div class="why-header">
+        <div>
+          <div class="section-badge reveal from-left"><i class="fas fa-award"></i> Why Choose Us</div>
+          <h2 class="section-title reveal from-left stagger-1" style="font-family:'Times New Roman',Georgia,serif">Trusted by Farmers &<br><span>Professionals Across India</span></h2>
+        </div>
+        <div>
+          <p class="section-sub reveal from-right stagger-2">Science-driven formulations, precision manufacturing, and unwavering quality — every product is built on decades of research and real-world results.</p>
+          <button class="btn btn-dark reveal from-right stagger-3" onclick="showPage('about')" style="margin-top:20px"><i class="fas fa-arrow-right"></i> Our Story</button>
+        </div>
+      </div>
+
+      <!-- WHY US SLIDER CONTAINER -->
+      <div style="position:relative;width:100%;margin:60px 0 0;">
+        <div style="position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(135deg,#0a1f10 0%,#143d22 100%);border:1px solid rgba(61,220,132,.2);padding:80px 60px;min-height:500px;">
+          
+          <!-- Slides -->
+          <div id="why-slider-wrapper" style="position:relative;">
+            <!-- Item 1 -->
+            <div class="why-slider-item active" style="position:absolute;width:100%;opacity:1;transition:opacity 0.6s ease;text-align:center;">
+              <div class="why-icon" style="font-size:44px;margin-bottom:20px;color:#3ddc84"><i class="fas fa-clover"></i></div>
+              <h3 style="font-size:24px;font-weight:700;color:#fff;margin-bottom:15px">Trusted by Thousands</h3>
+              <p style="color:rgba(255,255,255,.7);font-size:15px;line-height:1.8;max-width:700px;margin:0 auto">With over 21 years of proven excellence, thousands of farmers, veterinarians, and livestock businesses across India rely on HR Feeds for consistent quality, tangible health improvements, and sustainable growth in their operations.</p>
+              <div class="why-tag" style="margin-top:20px"><i class="fas fa-check-circle"></i> 100+ Satisfied Clients</div>
+            </div>
+            
+            <!-- Item 2 -->
+            <div class="why-slider-item" style="position:absolute;width:100%;opacity:0;transition:opacity 0.6s ease;text-align:center;">
+              <div class="why-icon" style="font-size:44px;margin-bottom:20px;color:#3ddc84"><i class="fas fa-capsules"></i></div>
+              <h3 style="font-size:24px;font-weight:700;color:#fff;margin-bottom:15px">Complete Nutrition Range</h3>
+              <p style="color:rgba(255,255,255,.7);font-size:15px;line-height:1.8;max-width:700px;margin:0 auto">From essential vitamins and minerals to advanced enzymes, probiotics, and growth promoters—our comprehensive portfolio covers every nutritional need for livestock, poultry, and aquaculture operations.</p>
+              <div class="why-tag" style="margin-top:20px"><i class="fas fa-check-circle"></i> 50+ Products</div>
+            </div>
+            
+            <!-- Item 3 -->
+            <div class="why-slider-item" style="position:absolute;width:100%;opacity:0;transition:opacity 0.6s ease;text-align:center;">
+              <div class="why-icon" style="font-size:44px;margin-bottom:20px;color:#3ddc84"><i class="fas fa-handshake"></i></div>
+              <h3 style="font-size:24px;font-weight:700;color:#fff;margin-bottom:15px">White Label & Co-Manufacturing</h3>
+              <p style="color:rgba(255,255,255,.7);font-size:15px;line-height:1.8;max-width:700px;margin:0 auto">Build your brand with our expert formulation and manufacturing expertise. We offer customized nutrition solutions with complete confidentiality for distributors, retailers, and feed companies nationwide.</p>
+              <div class="why-tag" style="margin-top:20px"><i class="fas fa-check-circle"></i> Brand Partnership Ready</div>
+            </div>
+            
+            <!-- Item 4 -->
+            <div class="why-slider-item" style="position:absolute;width:100%;opacity:0;transition:opacity 0.6s ease;text-align:center;">
+              <div class="why-icon" style="font-size:44px;margin-bottom:20px;color:#3ddc84"><i class="fas fa-cube"></i></div>
+              <h3 style="font-size:24px;font-weight:700;color:#fff;margin-bottom:15px">Flexible Packaging</h3>
+              <p style="color:rgba(255,255,255,.7);font-size:15px;line-height:1.8;max-width:700px;margin:0 auto">Multiple pack sizes from sample to bulk — designed to serve small farmers, large farms, feed mills, and institutional buyers alike.</p>
+              <div class="why-tag" style="margin-top:20px"><i class="fas fa-check-circle"></i> Bulk Available</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dots Indicator -->
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:40px;">
+          <button onclick="whyGoToSlide(0)" class="why-slider-dot active" style="width:12px;height:12px;border-radius:50%;background:#3ddc84;border:none;cursor:pointer;transition:all 0.3s ease;"></button>
+          <button onclick="whyGoToSlide(1)" class="why-slider-dot" style="width:12px;height:12px;border-radius:50%;background:rgba(61,220,132,.3);border:none;cursor:pointer;transition:all 0.3s ease;"></button>
+          <button onclick="whyGoToSlide(2)" class="why-slider-dot" style="width:12px;height:12px;border-radius:50%;background:rgba(61,220,132,.3);border:none;cursor:pointer;transition:all 0.3s ease;"></button>
+          <button onclick="whyGoToSlide(3)" class="why-slider-dot" style="width:12px;height:12px;border-radius:50%;background:rgba(61,220,132,.3);border:none;cursor:pointer;transition:all 0.3s ease;"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="cat-section">
+    <div class="cat-inner">
+      <div class="cat-header">
+        <div class="section-badge reveal"><i class="fas fa-layer-group"></i> Product Lines</div>
+        <h2 class="section-title reveal stagger-1" style="color:#fff">Three Specialized<br><span>Product Categories</span></h2>
+        <p class="section-sub reveal stagger-2" style="color:rgba(255,255,255,.5);margin:0 auto">Dedicated solutions for every segment of animal farming, developed by experts who understand each species' unique nutritional needs.</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card reveal stagger-1" onclick="showPage('products')">
+          <span class="cat-emoji">🐄</span>
+          <h3>Livestock Nutrition</h3>
+          <p>Complete mineral, vitamin, and enzyme solutions for cattle, buffalo, goat, and sheep — targeting milk production, growth, and immunity.</p>
+          <div class="cat-link">Explore Range <i class="fas fa-arrow-right"></i></div>
+          <div class="cat-count">10</div>
+        </div>
+        <div class="cat-card reveal stagger-2" onclick="showPage('poultry')">
+          <span class="cat-emoji">🐔</span>
+          <h3>Poultry Supplements</h3>
+          <p>Advanced nutrition for broilers, layers &amp; breeders — covering cocktail enzymes, acidifiers, vitamins, stress management, and more.</p>
+          <div class="cat-link">Explore Range <i class="fas fa-arrow-right"></i></div>
+          <div class="cat-count">16</div>
+        </div>
+        <div class="cat-card reveal stagger-3" onclick="showPage('aqua')">
+          <span class="cat-emoji">🐟</span>
+          <h3>Aquaculture Solutions</h3>
+          <p>Specialized pond and feed products for fish &amp; shrimp — zeolite, probiotics, vitamins, minerals, and growth promoters for aquatic health.</p>
+          <div class="cat-link">Explore Range <i class="fas fa-arrow-right"></i></div>
+          <div class="cat-count">14</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="trust-track" id="trustTrack">
+      <span class="trust-item"><i class="fas fa-check-circle"></i> 21+ Years of Manufacturing Excellence</span>
+      <span class="trust-item"><i class="fas fa-leaf"></i> 50+ Scientifically Formulated Products</span>
+      <span class="trust-item"><i class="fas fa-map-marker-alt"></i> Pan Mumbai Distribution Network</span>
+      <span class="trust-item"><i class="fas fa-flask"></i> Research-Based Animal Nutrition</span>
+      <span class="trust-item"><i class="fas fa-handshake"></i> Third-Party Manufacturing Available</span>
+      <span class="trust-item"><i class="fas fa-star"></i> Trusted by Thousands of Farmers</span>
+      <span class="trust-item"><i class="fas fa-check-circle"></i> 21+ Years of Manufacturing Excellence</span>
+      <span class="trust-item"><i class="fas fa-leaf"></i> 50+ Scientifically Formulated Products</span>
+      <span class="trust-item"><i class="fas fa-map-marker-alt"></i> Pan Mumbai Distribution Network</span>
+      <span class="trust-item"><i class="fas fa-flask"></i> Research-Based Animal Nutrition</span>
+      <span class="trust-item"><i class="fas fa-handshake"></i> Third-Party Manufacturing Available</span>
+      <span class="trust-item"><i class="fas fa-star"></i> Trusted by Thousands of Farmers</span>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+          <img src="Logo copy.png" alt="HR Feeds Logo" style="width:50px;height:50px;object-fit:contain;border-radius:10px">
+          <div>
+            <div class="footer-brand-name">HR Feeds &amp; <span>Supplements</span></div>
+            <div style="font-size:11px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-top:2px">Animal Nutrition Experts</div>
+          </div>
+        </div>
+        <p>Trusted manufacturer &amp; marketer of animal nutrition and health supplements with 21+ years of industry experience. Delivering science-backed solutions across India.</p>
+        <div class="footer-social" style="margin-top:20px">
+          <a href="https://www.instagram.com/hrfeeds" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/hr-feeds-and-supplements-a0321a3a5/" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/918756441884" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Pages</h5>
+        <a href="#" onclick="showPage('home');return false;">Home</a>
+        <a href="#" onclick="showPage('products');return false;">Livestock Products</a>
+        <a href="#" onclick="showPage('poultry');return false;">Poultry Products</a>
+        <a href="#" onclick="showPage('aqua');return false;">Aquaculture</a>
+        <a href="#" onclick="showPage('about');return false;">About Us</a>
+        <a href="#" onclick="showPage('contact');return false;">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <a href="#" onclick="showPage('products');return false;">Minerals &amp; Vitamins</a>
+        <a href="#" onclick="showPage('products');return false;">Calcium Suspensions</a>
+        <a href="#" onclick="showPage('products');return false;">Probiotics &amp; Enzymes</a>
+        <a href="#" onclick="showPage('poultry');return false;">Poultry Nutrition</a>
+        <a href="#" onclick="showPage('aqua');return false;">Pond Health</a>
+        <a href="#" onclick="showPage('aqua');return false;">Aqua Growth</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Parmar Industrial Estate, Vasai East – 401208, Maharashtra</span></div>
+        <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+918756441884">+91 8756441884</a></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:hrfsupplements2021@gmail.com">hrfsupplements2021@gmail.com</a></div>
+        <div class="contact-item"><i class="fas fa-clock"></i><span>Mon–Sat: 9AM – 6PM</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 HR Feeds &amp; Supplements. All Rights Reserved.</p>
+      <p style="font-size:11px">Animal Nutrition Experts | Made in India 🇮🇳</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== PRODUCTS PAGE (LIVESTOCK) ======================== -->
+<div class="page" id="page-products">
+  <div class="products-hero">
+    <div class="ph-inner">
+      <div>
+        <div class="section-badge"><i class="fas fa-cow"></i> Livestock Nutrition</div>
+        <h2 class="ph-title">Products for<br><span>Livestock &amp; Dairy</span></h2>
+        <p class="ph-sub">Research-formulated minerals, vitamins, calcium supplements, enzymes &amp; growth promoters for cattle, buffalo, goat &amp; sheep.</p>
+      </div>
+      <div class="ph-badge">50+</div>
+    </div>
+  </div>
+
+  <div class="products-body">
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Products</button>
+      <button class="filter-btn" data-filter="vitamin">Vitamins</button>
+      <button class="filter-btn" data-filter="calcium">Calcium</button>
+      <button class="filter-btn" data-filter="mineral">Minerals</button>
+      <button class="filter-btn" data-filter="digestive">Digestive</button>
+      <button class="filter-btn" data-filter="dairy">Dairy</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><img src="Logo copy.png" alt="HR Feeds Logo" style="width:50px;height:50px;object-fit:contain;border-radius:10px"><div><div class="footer-brand-name">HR Feeds &amp; <span>Supplements</span></div><div style="font-size:11px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-top:2px">Animal Nutrition Experts</div></div></div><p>Trusted manufacturer &amp; marketer of animal nutrition and health supplements.</p><div class="footer-social" style="margin-top:20px"><a href="https://www.instagram.com/hrfeeds" target="_blank"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/in/hr-feeds-and-supplements-a0321a3a5/" target="_blank"><i class="fab fa-linkedin"></i></a><a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a></div></div>
+      <div class="footer-col"><h5>Pages</h5><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('products');return false;">Livestock</a><a href="#" onclick="showPage('poultry');return false;">Poultry</a><a href="#" onclick="showPage('aqua');return false;">Aquaculture</a><a href="#" onclick="showPage('contact');return false;">Contact</a></div>
+      <div class="footer-col"><h5>Contact</h5><div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+918756441884">+91 8756441884</a></div><div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:hrfsupplements2021@gmail.com">hrfsupplements2021@gmail.com</a></div></div>
+      <div class="footer-col"><h5>Address</h5><div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Parmar Industrial Estate, Vasai East – 401208, Maharashtra</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 HR Feeds &amp; Supplements. All Rights Reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ======================== AQUACULTURE PAGE ======================== -->
+<div class="page aqua-page" id="page-aqua">
+  <div class="aqua-hero">
+    <div class="aqua-hero-bg"></div>
+    <div class="aqua-bubbles" id="aquaBubbles"></div>
+    <div class="aqua-inner">
+      <div class="section-badge"><i class="fas fa-water"></i> Aquaculture Solutions</div>
+      <h2 class="section-title" style="font-family:'Times New Roman',Georgia,serif">Pond &amp; Feed<br><span>Health Solutions</span></h2>
+      <p class="aqua-sub">Advanced water &amp; pond health management products for fish and shrimp — zeolite, probiotics, vitamins, minerals &amp; growth promoters.</p>
+      <button class="btn btn-green" onclick="document.getElementById('aquaProducts').scrollIntoView({behavior:'smooth'})">
+        <i class="fas fa-chevron-down"></i> View All Products
+      </button>
+    </div>
+  </div>
+
+  <div class="aqua-products" id="aquaProducts">
+    <div class="aqua-header">
+      <h2>Aquaculture Product Range</h2>
+      <div class="aqua-count">14 Products</div>
+    </div>
+
+    <!-- AQUA PRODUCTS -->
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🪨 Pond Health</div>
+        <div class="dna-title">Zeolite</div>
+        <div class="dna-subtitle">High Quality Natural Zeolite for Aquaculture</div>
+        <div class="dna-info"><h4>Features</h4><ul><li>High cation exchange capacity (CEC)</li><li>Binds and neutralizes toxins</li><li>Prevents black soil formation</li><li>Enhances aerobic conditions</li></ul></div>
+        <div class="dna-info"><h4>Application Rate</h4><p><strong>10 kg per acre</strong> of water spread area</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>5 kg, 20 kg, 25 kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🧬 Probiotics</div>
+        <div class="dna-title">Probiotics for Pond</div>
+        <div class="dna-subtitle">Unique Combination of Probiotics for Pond Health</div>
+        <div class="dna-info"><h4>Composition</h4><p>Mixture of soil probiotics</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Excellent growth of fish/prawns</li><li>Prevention of foul odour &amp; toxic compounds</li><li>Continuous supply of essential nutrients</li><li>Promotes healthy plankton growth</li></ul></div>
+        <div class="dna-info"><h4>Usage</h4><p>Growth phase: <strong>1 kg/acre/month</strong> | Bio-remediation: <strong>2 kg/acre</strong></p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>1 kg, 5 kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🧪 Probiotic Blend</div>
+        <div class="dna-title">Probiotics &amp; Enzymes</div>
+        <div class="dna-subtitle">Blend of Yucca Powder with Probiotics &amp; Enzymes</div>
+        <div class="dna-info"><h4>Composition</h4><p>Mixture of probiotics and enzymes with Yucca plant extract</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Reduces toxic gases (ammonia, nitrite, H₂S)</li><li>Increases dissolved oxygen in pond</li><li>Reduces foul odour &amp; degrades organic waste</li><li>Improves water clarity</li></ul></div>
+        <div class="dna-info"><h4>Usage</h4><p><strong>200–300 gm/acre</strong> depending on ammonia level</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>500 gm, 1 kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">💊 Nutrition</div>
+        <div class="dna-title">Pond Vitamin &amp; Minerals</div>
+        <div class="dna-subtitle">Complete Vitamin &amp; Mineral Supplement for Ponds</div>
+        <div class="dna-info"><h4>Key Composition (per Kg)</h4><p>Vitamin A 80,000 IU, Vitamin D3 10,000 IU, Vitamin E 2,000 mg, Vitamin C 5,000 mg, B-Complex vitamins, Iron, Copper, Manganese, Zinc, Calcium 50,000 mg, Phosphorus</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>100% bioavailable minerals, amino acids &amp; vitamins</li><li>Improves fish and shrimp body color and muscles</li><li>Increases weight and survival rate</li><li>Stress-free moulting in shrimps</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Pond: 10–15 kg/acre/4ft depth | Feed: 10–15 gm/kg feed daily</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>10 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🪨 Minerals</div>
+        <div class="dna-title">Pond Minerals</div>
+        <div class="dna-subtitle">Essential Minerals for Healthy Pond Growth</div>
+        <div class="dna-info"><h4>Composition</h4><p>Calcium, Phosphorus, Copper, Zinc, Magnesium, Manganese with L-Lysine &amp; Threonine amino acids</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Maintains stable plankton bloom</li><li>Improves growth rate and FCR</li><li>Corrects loose shell problem in shrimps</li><li>Builds immunity and prevents disease</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Pond: 10–15 kg/acre | Feed: 10–15 gm/kg feed daily</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>10 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🧬 3.5B CFU</div>
+        <div class="dna-title">Pond Probiotics (3.5 Billion CFU)</div>
+        <div class="dna-subtitle">Beneficial Microbes for Pond Health</div>
+        <div class="dna-info"><h4>Microbial Strains</h4><p>3.5 billion CFU/g: Bacillus subtilis, B. licheniformes, B. megaterium, B. polymyxa, Pseudomonas striata, Saccharomyces cerevisae, Aspergillus niger, Aspergillus oryzae</p></div>
+        <div class="dna-info"><h4>Usage</h4><p>Growth phase: 1 kg/acre/month | Bio-remediation: 2 kg/acre</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>1 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🧬 10.5B CFU</div>
+        <div class="dna-title">Pond Probiotics (10.5 Billion CFU)</div>
+        <div class="dna-subtitle">High Strength Microbial Formulation</div>
+        <div class="dna-info"><h4>Microbial Strains</h4><p>10.5 billion CFU/gm including Bacillus subtilis, B. licheniformis, B. megaterium, Pseudomonas striata, Saccharomyces cerevisae, Nitrosomonas, Nitrobacter, Thiobacillus denitrificans &amp; more</p></div>
+        <div class="dna-info"><h4>Usage</h4><p>During Culture: 500 gm/acre/meter | Bioremediation: 1 kg/acre/meter</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>1 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🪨 Water Quality</div>
+        <div class="dna-title">Natural Zeolite (High CEC)</div>
+        <div class="dna-subtitle">Premium Grade Zeolite for Pond Water Management</div>
+        <div class="dna-info"><h4>Composition</h4><p>SiO₂ 75–80%, Al₂O₃ 14–18%, Fe₂O₃ 1–3%, CaO 2–5%, MgO 1–3%</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Improves water quality &amp; removes clay turbidity</li><li>Eliminates ammonia &amp; improves DO</li><li>Supports complete nitrogen cycle</li><li>Provides healthy environment for growth</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Pond Preparation: 50 Kg/Acre | During Culture: 25 Kg/Acre</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>25 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">💪 Growth</div>
+        <div class="dna-title">Growth Promoter</div>
+        <div class="dna-subtitle">Essential Vitamins &amp; Amino Acids for Fish &amp; Shrimp</div>
+        <div class="dna-info"><h4>Key Composition (per liter)</h4><p>Biotin 2 mg, Vitamin A 2.5M IU, Vitamin D3 500K IU, Vitamin E 3,750 mg, B-complex vitamins, 20+ essential amino acids including Lysine 2,500 mg, DL-Methionine 5,000 mg</p></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Pond: 5–10 kg/acre every 2–3 weeks | Feed: 5–10 gm/kg feed</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>5 Kg, 50 Kg drum</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🧪 Feed &amp; Pond</div>
+        <div class="dna-title">Aqua Probiotics</div>
+        <div class="dna-subtitle">Feed &amp; Pond Health Promoter (Liquid)</div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Helps develop best natural food for fish</li><li>Degrades organic matter &amp; improves pond sediment</li><li>Arrests growth of microbial pathogens</li><li>Enhances growth, body weight, and immunity</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Pond: 5–10 kg/acre | Feed: 5–10 gm/kg feed, 7 days/month</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>1 Liter</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🦠 Yeast</div>
+        <div class="dna-title">Aquaculture Ponds Probiotic (Yeast)</div>
+        <div class="dna-subtitle">Feed Grade Natural Yeast (Saccharomyces boulardii)</div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Increases growth &amp; body weights</li><li>Enhances immunity &amp; improves water quality</li><li>Increases DO level &amp; plankton blooms</li><li>Reduces bacterial load &amp; prevents diseases</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Pond: 1 kg/acre every 2–3 weeks | Feed: 10 gm/kg feed daily</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>1 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🧪 Gut Health</div>
+        <div class="dna-title">Feed Probiotic with Vitamins, Minerals &amp; Enzymes</div>
+        <div class="dna-subtitle">Complete Gut Health Formula</div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Activates gut function &amp; provides healthy gut flora</li><li>Prevents gut infections &amp; pathogenic bacteria</li><li>Enhances health performance and immunity</li><li>Increases appetite and lowers FCR</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Feed: 5–10 gm/kg feed, 4 days a week</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>500 gm, 1 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🌿 Chelated</div>
+        <div class="dna-title">Better Health &amp; Pond Performance</div>
+        <div class="dna-subtitle">Chelated Multi-Minerals with Probiotic Blend</div>
+        <div class="dna-info"><h4>Composition</h4><p>Chelated multi-minerals (HSCAS) with Bacillus subtilis probiotic blend (Feed grade)</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Promotes natural food for aquatic animals</li><li>Reduces toxic gases &amp; water turbidity</li><li>Degrades organic matter &amp; suppresses pathogens</li><li>Regulates pond pH &amp; water parameters</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Pond: 10–20 kg/acre | Feed: 10–20 gm/kg, 2 days/week</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>10 Kg, 20 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">💧 Micro Minerals</div>
+        <div class="dna-title">Pond Health Performance Improver</div>
+        <div class="dna-subtitle">Micro Organic Minerals with Bacillus Probiotics</div>
+        <div class="dna-info"><h4>Composition</h4><p>Micro organic mineral compounds + Bacillus group probiotics + HSCAS (Feed grade)</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Develops natural food for aquatic animals</li><li>Improves DO levels &amp; stable water parameters</li><li>Regulates mineral balances &amp; reduces sludge</li><li>Fish become healthy, active &amp; stress-free</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Pond: 10–20 kg/acre | Feed: 2 Kg/ton, 3–4 days/week</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>20 Kg Bucket</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><img src="Logo copy.png" alt="HR Feeds Logo" style="width:50px;height:50px;object-fit:contain;border-radius:10px"><div><div class="footer-brand-name">HR Feeds &amp; <span>Supplements</span></div><div style="font-size:11px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-top:2px">Animal Nutrition Experts</div></div></div><p>Trusted manufacturer &amp; marketer of animal nutrition and health supplements.</p></div>
+      <div class="footer-col"><h5>Navigation</h5><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('products');return false;">Livestock</a><a href="#" onclick="showPage('poultry');return false;">Poultry</a><a href="#" onclick="showPage('aqua');return false;">Aquaculture</a><a href="#" onclick="showPage('contact');return false;">Contact</a></div>
+      <div class="footer-col"><h5>Contact</h5><div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+918756441884">+91 8756441884</a></div><div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:hrfsupplements2021@gmail.com">hrfsupplements2021@gmail.com</a></div></div>
+      <div class="footer-col"><h5>Address</h5><div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Parmar Industrial Estate, Vasai East – 401208</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 HR Feeds &amp; Supplements. All Rights Reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ======================== POULTRY PAGE ======================== -->
+<div class="page poultry-page" id="page-poultry">
+  <div class="poultry-hero">
+    <div class="poultry-hero-bg"></div>
+    <div class="poultry-inner">
+      <div class="section-badge"><i class="fas fa-egg"></i> Poultry Supplements</div>
+      <h2 class="section-title" style="font-family:'Times New Roman',Georgia,serif">Advanced Nutrition for<br><span>Broilers, Layers &amp; Breeders</span></h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.55)">Cocktail enzymes, acidifiers, vitamins, stress management and complete mineral solutions — specialized for every stage of poultry production.</p>
+      <button class="btn btn-green" style="margin-top:20px;background:#f0a500" onclick="document.getElementById('poultryProducts').scrollIntoView({behavior:'smooth'})">
+        <i class="fas fa-chevron-down"></i> View All Products
+      </button>
+    </div>
+  </div>
+
+  <div class="aqua-products" id="poultryProducts">
+    <div class="aqua-header">
+      <h2>Poultry Product Range</h2>
+      <div class="aqua-count">16 Products</div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🐔 Enzymes</div>
+        <div class="dna-title">Cocktail Enzymes, Probiotics &amp; Yeast</div>
+        <div class="dna-subtitle">Special Combination for Broilers, Layers &amp; Breeders</div>
+        <div class="dna-info"><h4>Composition</h4><p>Mixture of Digestive Enzymes, Probiotics, Prebiotics and Yeast</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Improves digestion and nutrient utilization</li><li>Increases phosphorus availability</li><li>Improves FCR and weight gain</li><li>Improves egg shell quality</li></ul></div>
+        <div class="dna-info"><h4>Usage</h4><p>Normal feed: <strong>500 gm/ton</strong> | Pre-pelleted feed: <strong>1 kg/ton</strong></p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>1 kg, 5 kg, 10 kg, 25 kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">💊 Vitamins</div>
+        <div class="dna-title">Vitamin B Complex Powder</div>
+        <div class="dna-subtitle">For Poultry Health &amp; Stress Management</div>
+        <div class="dna-info"><h4>Composition</h4><p>Vitamin B complex group, Vitamin H (Biotin), Vitamin C and Folic Acid</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Regulates carbohydrate, fat &amp; protein metabolism</li><li>Prevents Vitamin B deficiency</li><li>Vitamin C acts as anti-stress vitamin</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>1 gm/liter drinking water | 200 gm/100 kg feed for 3–5 days</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>100 gm, 200 gm, 400 gm</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">💊 Multi-Nutrition</div>
+        <div class="dna-title">Multivitamins &amp; Electrolytes Combination</div>
+        <div class="dna-subtitle">Essential Nutrients for Poultry</div>
+        <div class="dna-info"><h4>Key Composition (per Kg)</h4><p>Vitamin A 15M IU, Vitamin D3 1.5M IU, Vitamin E 25,000 mg, Vitamin C 50,000 mg, B-complex vitamins, Sodium Chloride, Potassium Chloride and more</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Provides essential vitamins &amp; electrolytes</li><li>Improves feed efficiency and productivity</li><li>Enhances disease resistance</li></ul></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>100 gm, 1 kg, 5 kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🌿 Enzyme + Probiotic</div>
+        <div class="dna-title">Enzyme Probiotic Formulation</div>
+        <div class="dna-subtitle">Supports Digestion &amp; Nutrient Absorption</div>
+        <div class="dna-info"><h4>Composition (per gm)</h4><p>Bacillus Subtilis, B. Licheniformis, Lactobacillus Acidophilus, Saccharomyces Boulardii, Pectinase, Cellulase, Xylanase, Phytase, Acid Protease, Lipase, Glucanase</p></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Layers/Broiler/Growers: 250–500 gm/ton of feed | Swine: 250–500 gm/ton</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>5 Kg, 10 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🌿 Phytase</div>
+        <div class="dna-title">Phytase for Poultry</div>
+        <div class="dna-subtitle">Enhances Feed Efficiency &amp; Egg Shell Quality</div>
+        <div class="dna-info"><h4>Composition</h4><p>Phytase: 5000 FYT per gm</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Reduces DCP content in feed formula</li><li>Increases availability of trace minerals</li><li>Improves egg shell quality</li><li>Optimizes feed cost</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Broiler &amp; Swine: 100 g/ton | Layer: 80 g/ton</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>5 Kg, 10 Kg, 20 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">💊 Vitamins + Amino</div>
+        <div class="dna-title">Multivitamin &amp; Amino Acids Powder</div>
+        <div class="dna-subtitle">Supports Poultry Health &amp; Growth</div>
+        <div class="dna-info"><h4>Key Composition (per Kg)</h4><p>Vitamin A 10M IU, Vitamin D3 2M IU, Vitamin E 15,000 mg, DL-Methionine 10,000 mg, L-Lysine HCl 10,000 mg, complete B-complex</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Helps during vaccination stress</li><li>Supports during disease &amp; weather change</li><li>Corrects nutritional deficiencies</li></ul></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>100 gm, 1 Kg, 5 Kg, 20 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🧪 Acidifier</div>
+        <div class="dna-title">Acidifer</div>
+        <div class="dna-subtitle">Supports Gut Health &amp; Immunity</div>
+        <div class="dna-info"><h4>Composition (per Kg)</h4><p>Propionic Acid 25g, Acetic Acid 20g, Benzoic Acid 10g, Sorbic Acid 5g, MOS 10g, HSCAS 900g</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Competitively excludes pathogens</li><li>Secures liver function &amp; improves lipid metabolism</li><li>Stimulates the immune system</li><li>Free from dioxins &amp; heavy metals</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>500–1000 g per ton of feed</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>5 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🧪 Acidifier +</div>
+        <div class="dna-title">Acidifier with Oxine Copper</div>
+        <div class="dna-subtitle">Feed Acidifier &amp; Growth Enhancer</div>
+        <div class="dna-info"><h4>Composition (per Kg)</h4><p>Propionic Acid 40g, Acetic Acid 15g, Benzoic Acid 10g, Sorbic Acid 8g, MOS 50g, Oxine Copper 1g, HSCAS 861g</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Broad spectrum mold inhibitor &amp; feed acidifier</li><li>Mycotoxin binder</li><li>Enhances growth &amp; performance of birds</li></ul></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>25 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">💧 Multivitamin Liquid</div>
+        <div class="dna-title">Multi-Vitamins &amp; Minerals with Amino Acids</div>
+        <div class="dna-subtitle">Supports Health, Growth &amp; Milk Production</div>
+        <div class="dna-info"><h4>Dosage</h4><ul><li>Cattle/Buffalo: 10 ml daily</li><li>Sheep/Goats: 2 ml daily</li><li>Broilers/Layers: 5 ml/100 birds</li></ul></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>100 ml, 200 ml, 1000 ml</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">💊 Stress</div>
+        <div class="dna-title">Stress Management &amp; Electrolytes</div>
+        <div class="dna-subtitle">Supports Electrolyte Balance &amp; Hydration</div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Neutralizes electrolyte imbalances</li><li>Supportive therapy during antibiotic treatment</li><li>Prevents dehydration in summer</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>1 g per 1 Liter of drinking water</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>500 gm, 1 kg, 5 kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">💧 Liquid Acidifier</div>
+        <div class="dna-title">Water Acidifier</div>
+        <div class="dna-subtitle">Improves FCR &amp; Gut Health</div>
+        <div class="dna-info"><h4>Composition</h4><p>Organic acids and their salts with Biosurfactants and Emulsifiers</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Improves FCR &amp; increases weight gain</li><li>Maintains gut integrity</li><li>Reduces mortality significantly</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>0.2 ml per liter of water</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>500 ml, 1 L, 5 L</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🌿 Essential Oils</div>
+        <div class="dna-title">Essential Oils of Menthol &amp; Eucalyptus</div>
+        <div class="dna-subtitle">Supports Respiratory Health</div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Supports respiratory disorders</li><li>Natural aromatic formula</li></ul></div>
+        <div class="dna-info"><h4>Usage</h4><p>Poultry: 100–200 ml per 1000L water twice a week | Spraying: 250–300 ml per 10L water</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>100 ml, 200 ml, 1 L</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">💊 Minerals</div>
+        <div class="dna-title">Inorganic Mineral Mixture</div>
+        <div class="dna-subtitle">Essential Minerals for Optimal Poultry Performance</div>
+        <div class="dna-info"><h4>Key Composition</h4><p>Ch. Iron, Iodine, Ch. Copper, Ch. Manganese, Ch. Zinc, Selenium, Cobalt, Chromium</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Better absorption for growth &amp; productivity</li><li>Promotes strong immunity &amp; bone development</li><li>Improves feather quality &amp; pigmentation</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Layer/Broiler: 750g–1kg/ton | Breeder: 1–1.5kg/ton</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>25 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">🦴 Calcium</div>
+        <div class="dna-title">Clear Calcium</div>
+        <div class="dna-subtitle">Advanced Calcium Support for Strong Bones &amp; Egg Quality</div>
+        <div class="dna-info"><h4>Composition (per 50 ml)</h4><p>Soluble Calcium 100 mg, Phosphorus 225 mg, Vitamin D3 2500 IU, Vitamin B12, Vitamin C, Manganese, Zinc, Cobalt, Iron</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Prevents osteomalacia &amp; rickets</li><li>Reduces leg weakness &amp; cage layer fatigue</li><li>Prevents leathery eggs &amp; egg breakage</li></ul></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>500 ml, 1 Ltr</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">⭐ Vitamin Mix</div>
+        <div class="dna-title">Vitamin Premix</div>
+        <div class="dna-subtitle">Complete Vitamin Support for Optimum Poultry Performance</div>
+        <div class="dna-info"><h4>Key Composition (per 1 Kg)</h4><p>Vitamin A 29M IU, Vitamin D3 8M IU, Vitamin E 20,000 mg, Vitamin K3 12,000 mg, Vitamin B2 20,000 mg, Folic Acid 2,000 mg, Choline Chloride 150,000 mg</p></div>
+        <div class="dna-info"><h4>Benefits</h4><ul><li>Improves FCR &amp; overall performance</li><li>Enhances egg production &amp; immunity</li><li>Better bioavailability &amp; long shelf life</li></ul></div>
+        <div class="dna-info"><h4>Dosage</h4><p>Layer: 500 gm/ton | Broiler: 750 gm/ton | Breeder: 1500 gm/ton</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>25 Kg</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="left-content">
+        <div class="dna-cat-badge">💧 B Complex</div>
+        <div class="dna-title">B Complex Liquid</div>
+        <div class="dna-subtitle">Supports Growth &amp; Egg Production</div>
+        <div class="dna-info"><h4>Composition</h4><p>Vitamin B1, B2, B6, B12, D-Panthenol, Niacinamide, DL-Methionine, L-Lysine, Choline Chloride</p></div>
+        <div class="dna-info"><h4>Dosage</h4><p>5 ml / 500 Birds daily through drinking water</p></div>
+      </div>
+      <div class="dna-right"><div class="dna-pack-box"><h4>Packaging</h4><p>1 L, 5 L, 20 L</p></div><button class="dna-enquire" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Enquire Now</button></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><img src="Logo copy.png" alt="HR Feeds Logo" style="width:50px;height:50px;object-fit:contain;border-radius:10px"><div><div class="footer-brand-name">HR Feeds &amp; <span>Supplements</span></div><div style="font-size:11px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-top:2px">Animal Nutrition Experts</div></div></div><p>Trusted manufacturer &amp; marketer of animal nutrition &amp; health supplements.</p></div>
+      <div class="footer-col"><h5>Navigation</h5><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('products');return false;">Livestock</a><a href="#" onclick="showPage('poultry');return false;">Poultry</a><a href="#" onclick="showPage('aqua');return false;">Aquaculture</a><a href="#" onclick="showPage('contact');return false;">Contact</a></div>
+      <div class="footer-col"><h5>Contact</h5><div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+918756441884">+91 8756441884</a></div><div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:hrfsupplements2021@gmail.com">hrfsupplements2021@gmail.com</a></div></div>
+      <div class="footer-col"><h5>Address</h5><div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Parmar Industrial Estate, Vasai East – 401208, Maharashtra</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 HR Feeds &amp; Supplements. All Rights Reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ======================== ABOUT PAGE ======================== -->
+<div class="page" id="page-about">
+
+  <!-- ABOUT HERO — animated grid + text only, no bg image clutter -->
+  <div class="about-hero">
+    <div class="about-grid"></div>
+    <div class="about-inner">
+      <div class="section-badge"><i class="fas fa-leaf"></i> Our Story</div>
+      <h1 class="section-title" style="color:#fff;font-size:clamp(32px,5.5vw,62px)">Driven by Nutrition.<br><span>Powered by Trust.</span></h1>
+      <p class="section-sub" style="color:rgba(255,255,255,.6);margin-top:16px">21+ years of excellence in animal health &amp; feed supplements — science-backed, farmer-trusted, India-wide.</p>
+    </div>
+  </div>
+
+  <!-- WHO WE ARE — text left, real facility image right -->
+  <div class="about-main">
+    <div class="about-story">
+      <div class="about-story-text reveal from-left">
+        <div class="section-badge" style="margin-bottom:16px"><i class="fas fa-info-circle"></i> Who We Are</div>
+        <h2>Building a Healthier<br><span>Future for Animals</span></h2>
+        <p><strong>HR Feeds &amp; Supplements</strong> stands as a symbol of quality, reliability, and innovation in the animal nutrition industry. Backed by over <strong>21+ years of strong manufacturing expertise</strong>, we have built a foundation rooted in science-driven formulations, consistent quality, and ethical business practices.</p>
+        <p>Our manufacturing unit is equipped with modern infrastructure and follows stringent quality control measures at every stage. Each product is developed through <strong>research-based formulations</strong>, ensuring optimal nutrition, safety, and performance for livestock, poultry, and aquaculture.</p>
+        <p>At HR Feeds, we don't just manufacture products — we deliver <strong>trust, performance, and healthier outcomes</strong> for animals and the people who care for them.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+          <button class="btn btn-green" onclick="showPage('products')"><i class="fas fa-box-open"></i> Our Products</button>
+          <button class="btn btn-dark" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Contact Us</button>
+        </div>
+      </div>
+
+      <!-- Animated product collage — shows real products, relevant to the story -->
+      <div class="about-collage reveal from-right">
+        <div class="about-collage-inner">
+          <div class="ac-badge"><i class="fas fa-award"></i> Est. 2021 + 21+ Years</div>
+          <div class="ac-grid">
+            <div class="ac-item ac-large">
+              <img src="product1.png" alt="MultiVitamins">
+              <div class="ac-item-label">MultiVitamins</div>
+            </div>
+            <div class="ac-item">
+              <img src="3.png" alt="Calcium">
+              <div class="ac-item-label">Calcium</div>
+            </div>
+            <div class="ac-item">
+              <img src="product9.png" alt="Milk Enhancer">
+              <div class="ac-item-label">Milk Enhancer</div>
+            </div>
+            <div class="ac-item">
+              <img src="product10.png" alt="Enzymes">
+              <div class="ac-item-label">Enzymes</div>
+            </div>
+            <div class="ac-item">
+              <img src="product3.png" alt="Liver Tonic">
+              <div class="ac-item-label">Liver Tonic</div>
+            </div>
+          </div>
+          <div class="ac-footer">
+            <span><i class="fas fa-boxes"></i> 50+ Formulations</span>
+            <span><i class="fas fa-map-marker-alt"></i> Pan Mumbai</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANIMATED STATS ROW -->
+    <div class="about-stats-row">
+      <div class="about-stat-card reveal stagger-1">
+        <div class="about-stat-n counter" data-target="21">21</div><span class="about-stat-plus">+</span>
+        <div class="about-stat-l">Years of Manufacturing</div>
+      </div>
+      <div class="about-stat-card reveal stagger-2">
+        <div class="about-stat-n counter" data-target="50">50</div><span class="about-stat-plus">+</span>
+        <div class="about-stat-l">Formulations</div>
+      </div>
+      <div class="about-stat-card reveal stagger-3">
+        <div class="about-stat-n counter" data-target="3">3</div>
+        <div class="about-stat-l">Product Categories</div>
+      </div>
+      <div class="about-stat-card reveal stagger-4">
+        <div class="about-stat-n" style="font-size:36px">Pan</div>
+        <div class="about-stat-l">Mumbai Presence</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT SHOWCASE — real product images in a visual grid -->
+  <div class="about-products-section">
+    <div class="about-products-inner">
+      <div class="about-products-header">
+        <div>
+          <div class="section-badge reveal"><i class="fas fa-boxes"></i> Our Products</div>
+          <h2 class="section-title reveal stagger-1">A Snapshot of Our<br><span>Product Range</span></h2>
+          <p class="section-sub reveal stagger-2">From vitamins and minerals to probiotics and growth promoters — a complete range for every animal.</p>
+        </div>
+        <button class="btn btn-green reveal stagger-3" onclick="showPage('products')" style="align-self:flex-end"><i class="fas fa-arrow-right"></i> View All</button>
+      </div>
+      <div class="about-prod-grid">
+        <div class="about-prod-item reveal stagger-1" onclick="showPage('products')">
+          <div class="api-img"><img src="product1.png" alt="MultiVitamins Liquid"></div>
+          <div class="api-label">MultiVitamins Liquid</div>
+        </div>
+        <div class="about-prod-item reveal stagger-2" onclick="showPage('products')">
+          <div class="api-img"><img src="3.png" alt="Calcium Suspension"></div>
+          <div class="api-label">Calcium Suspension</div>
+        </div>
+        <div class="about-prod-item reveal stagger-3" onclick="showPage('products')">
+          <div class="api-img"><img src="product8.png" alt="Chelated Minerals"></div>
+          <div class="api-label">Chelated Minerals</div>
+        </div>
+        <div class="about-prod-item reveal stagger-4" onclick="showPage('products')">
+          <div class="api-img"><img src="product9.png" alt="Milk Fat Enhancer"></div>
+          <div class="api-label">Milk Fat Enhancer</div>
+        </div>
+        <div class="about-prod-item reveal stagger-1" onclick="showPage('products')">
+          <div class="api-img"><img src="product10.png" alt="Enzymes & Probiotic"></div>
+          <div class="api-label">Enzymes &amp; Probiotic</div>
+        </div>
+        <div class="about-prod-item reveal stagger-2" onclick="showPage('poultry')">
+          <div class="api-img" style="background:linear-gradient(135deg,#fff8f0,#ffe8cc)"><img src="hen2.png" alt="Poultry Range"></div>
+          <div class="api-label">Poultry Range</div>
+        </div>
+        <div class="about-prod-item reveal stagger-3" onclick="showPage('aqua')">
+          <div class="api-img" style="background:linear-gradient(135deg,#e8f8ff,#c8eeff)"><img src="fish1.jpg" alt="Aquaculture" style="object-fit:cover"></div>
+          <div class="api-label">Aquaculture</div>
+        </div>
+        <div class="about-prod-item reveal stagger-4" onclick="showPage('products')">
+          <div class="api-img"><img src="product11.png" alt="Bypass Fat"></div>
+          <div class="api-label">Bypass Fat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRENGTHS PILLARS — animated cards, icon-only, no images -->
+  <div class="about-pillars">
+    <div class="about-pillars-inner">
+      <div class="pillars-header">
+        <div class="section-badge reveal"><i class="fas fa-star"></i> Our Strengths</div>
+        <h2 class="section-title reveal stagger-1">What Makes Us <span>Different</span></h2>
+        <p class="section-sub reveal stagger-2" style="margin:0 auto">Our foundation is built on decades of expertise, innovation, and an unwavering commitment to animal health.</p>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-card reveal stagger-1">
+          <div class="pillar-icon">🏭</div>
+          <div class="pillar-num">01</div>
+          <h3>Advanced Manufacturing</h3>
+          <p>Over 21+ years of manufacturing excellence with strict quality control, modern infrastructure, and research-driven formulations ensuring consistent product quality at every batch.</p>
+        </div>
+        <div class="pillar-card reveal stagger-2">
+          <div class="pillar-icon">🧪</div>
+          <div class="pillar-num">02</div>
+          <h3>Research &amp; Innovation</h3>
+          <p>Scientifically formulated supplements designed to enhance animal health, productivity, and long-term performance. Each product is validated in the field.</p>
+        </div>
+        <div class="pillar-card reveal stagger-3">
+          <div class="pillar-icon">🤝</div>
+          <div class="pillar-num">03</div>
+          <h3>Third-Party Manufacturing</h3>
+          <p>Customized manufacturing with client-specific formulations, branding, and packaging — delivered with complete confidentiality and professionalism.</p>
+        </div>
+        <div class="pillar-card reveal stagger-1">
+          <div class="pillar-icon">🌾</div>
+          <div class="pillar-num">04</div>
+          <h3>Farmer First</h3>
+          <p>Every product is designed with the farmer in mind — affordable, effective, and easy to administer across all farm types and sizes.</p>
+        </div>
+        <div class="pillar-card reveal stagger-2">
+          <div class="pillar-icon">📦</div>
+          <div class="pillar-num">05</div>
+          <h3>Wide Product Range</h3>
+          <p>50+ formulations across livestock, poultry, and aquaculture — covering every nutritional need from vitamins and minerals to enzymes and growth promoters.</p>
+        </div>
+        <div class="pillar-card reveal stagger-3">
+          <div class="pillar-icon">🚚</div>
+          <div class="pillar-num">06</div>
+          <h3>Pan Mumbai</h3>
+          <p>A robust distribution network spanning across India ensures timely delivery to farmers, veterinarians, distributors, and feed companies nationwide.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><img src="Logo copy.png" alt="HR Feeds Logo" style="width:50px;height:50px;object-fit:contain;border-radius:10px"><div><div class="footer-brand-name">HR Feeds &amp; <span>Supplements</span></div><div style="font-size:11px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-top:2px">Animal Nutrition Experts</div></div></div><p>Trusted manufacturer &amp; marketer of animal nutrition and health supplements with 21+ years of industry experience.</p><div class="footer-social" style="margin-top:20px"><a href="https://www.instagram.com/hrfeeds" target="_blank"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/in/hr-feeds-and-supplements-a0321a3a5/" target="_blank"><i class="fab fa-linkedin"></i></a><a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a></div></div>
+      <div class="footer-col"><h5>Navigation</h5><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('products');return false;">Livestock</a><a href="#" onclick="showPage('poultry');return false;">Poultry</a><a href="#" onclick="showPage('aqua');return false;">Aquaculture</a><a href="#" onclick="showPage('about');return false;">About</a><a href="#" onclick="showPage('contact');return false;">Contact</a></div>
+      <div class="footer-col"><h5>Contact</h5><div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+918756441884">+91 8756441884</a></div><div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:hrfsupplements2021@gmail.com">hrfsupplements2021@gmail.com</a></div><div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Vasai East, Maharashtra – 401208</span></div></div>
+      <div class="footer-col"><h5>Categories</h5><a href="#" onclick="showPage('products');return false;">Livestock Nutrition</a><a href="#" onclick="showPage('poultry');return false;">Poultry Supplements</a><a href="#" onclick="showPage('aqua');return false;">Aquaculture Solutions</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 HR Feeds &amp; Supplements. All Rights Reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ======================== CONTACT PAGE ======================== -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(61,220,132,.12),transparent 60%)"></div>
+    <div class="contact-inner">
+      <div class="section-badge"><i class="fas fa-envelope"></i> Get In Touch</div>
+      <h1 class="section-title" style="color:#fff">We'd Love to<br><span>Hear From You</span></h1>
+      <p class="section-sub" style="color:rgba(255,255,255,.55);margin-top:14px">Whether you need product info, bulk pricing, or want to discuss third-party manufacturing — our team is here to help.</p>
+    </div>
+  </div>
+
+  <div class="contact-main">
+    <div class="contact-layout">
+      <div class="contact-info-section reveal from-left">
+        <h2>Contact Information</h2>
+        <p>Reach us through any of the following channels — our team responds promptly to all enquiries.</p>
+        <div class="cinfo-items">
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div><div class="cinfo-label">Address</div><div class="cinfo-val">Parmar Industrial Estate, Vasai East – 401208, Maharashtra</div></div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fas fa-phone"></i></div>
+            <div><div class="cinfo-label">Phone</div><div class="cinfo-val"><a href="tel:+918756441884">+91 8756441884</a></div></div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fas fa-envelope"></i></div>
+            <div><div class="cinfo-label">Email</div><div class="cinfo-val"><a href="mailto:hrfsupplements2021@gmail.com">hrfsupplements2021@gmail.com</a></div></div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fas fa-clock"></i></div>
+            <div><div class="cinfo-label">Business Hours</div><div class="cinfo-val">Monday – Saturday: 9:00 AM – 6:00 PM</div></div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fab fa-whatsapp"></i></div>
+            <div><div class="cinfo-label">WhatsApp</div><div class="cinfo-val"><a href="https://wa.me/918756441884" target="_blank">Chat on WhatsApp</a></div></div>
+          </div>
+        </div>
+        <!-- <div class="contact-socials">
+          <a href="https://www.instagram.com/hrfeeds" target="_blank" class="cs-link"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/hr-feeds-and-supplements-a0321a3a5/" target="_blank" class="cs-link"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.facebook.com/" target="_blank" class="cs-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/918756441884" target="_blank" class="cs-link"><i class="fab fa-whatsapp"></i></a>
+        </div> -->
+      </div>
+
+      <div class="contact-form-box reveal from-right stagger-2">
+        <h2>Send an Enquiry</h2>
+        <p>Fill out the form and we'll respond within 24 hours.</p>
+        <div id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" class="form-input" placeholder="Your full name" id="cName">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" class="form-input" placeholder="+91 00000 00000" id="cPhone">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="your@email.com" id="cEmail">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Product / Subject</label>
+            <input type="text" class="form-input" placeholder="Which product are you enquiring about?" id="cSubject">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message *</label>
+            <textarea class="form-input" rows="5" placeholder="Tell us how we can help you..." id="cMessage"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()"><i class="fas fa-paper-plane"></i> Send Enquiry</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <i class="fas fa-check-circle"></i>
+          <h3>Thank You!</h3>
+          <p>Your enquiry has been received. We'll get back to you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><img src="Logo copy.png" alt="HR Feeds Logo" style="width:50px;height:50px;object-fit:contain;border-radius:10px"><div><div class="footer-brand-name">HR Feeds &amp; <span>Supplements</span></div><div style="font-size:11px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-top:2px">Animal Nutrition Experts</div></div></div><p>Trusted manufacturer &amp; marketer of animal nutrition and health supplements with 21+ years of industry experience.</p><div class="footer-social" style="margin-top:20px"><a href="https://www.instagram.com/hrfeeds" target="_blank"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/in/hr-feeds-and-supplements-a0321a3a5/" target="_blank"><i class="fab fa-linkedin"></i></a><a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a></div></div>
+      <div class="footer-col"><h5>Navigation</h5><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('products');return false;">Products</a><a href="#" onclick="showPage('about');return false;">About</a><a href="#" onclick="showPage('contact');return false;">Contact</a></div>
+      <div class="footer-col"><h5>Contact</h5><div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+918756441884">+91 8756441884</a></div><div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:hrfsupplements2021@gmail.com">hrfsupplements2021@gmail.com</a></div></div>
+      <div class="footer-col"><h5>Address</h5><div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Parmar Industrial Estate, Vasai East – 401208, Maharashtra, India</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 HR Feeds &amp; Supplements. All Rights Reserved.</p></div>
+  </footer>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal-box">
+    <div class="modal-img-panel">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <img id="modalImg" src="" alt="" style="display:none">
+      <div class="modal-img-placeholder" id="modalPlaceholder">📦</div>
+    </div>
+    <div class="modal-info">
+      <div class="modal-category" id="modalCat">Animal Nutrition</div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-tabs">
+        <button class="mtab active" onclick="switchTab('overview',this)">Overview</button>
+        <button class="mtab" onclick="switchTab('composition',this)">Composition</button>
+        <button class="mtab" onclick="switchTab('dosage',this)">Dosage &amp; Storage</button>
+      </div>
+      <div class="tab-panel active" id="tab-overview">
+        <div class="modal-section"><h4>Benefits</h4><p id="modalBenefits"></p></div>
+      </div>
+      <div class="tab-panel" id="tab-composition">
+        <div class="modal-section"><h4>Composition</h4><p id="modalComposition"></p></div>
+      </div>
+      <div class="tab-panel" id="tab-dosage">
+        <div class="modal-section"><h4>Dosage</h4><p id="modalDosage"></p></div>
+        <div class="modal-section"><h4>Storage</h4><p id="modalStorage"></p></div>
+        <div class="modal-pack"><i class="fas fa-box"></i> Pack Size: <strong id="modalPresentation"></strong></div>
+      </div>
+      <div class="modal-nav">
+        <button class="modal-nav-btn modal-nav-prev" onclick="navModal(-1)"><i class="fas fa-chevron-left"></i> Previous</button>
+        <button class="modal-nav-btn modal-nav-next" onclick="showPage('contact');closeModal()"><i class="fas fa-envelope"></i> Enquire</button>
+        <button class="modal-nav-btn modal-nav-next" onclick="navModal(1)">Next <i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING BUTTONS -->
+<div class="fab-group">
+  <a href="product-catalog.pdf" download class="fab fab-pd"><i class="fas fa-file-pdf"></i><span class="fab-label">Download Catalog</span></a>
+  <a href="mailto:hrfsupplements2021@gmail.com" class="fab fab-em"><i class="fas fa-envelope"></i><span class="fab-label">Email Us</span></a>
+  <a href="https://wa.me/918756441884?text=Hello%20HR%20Feeds,%20I%20want%20more%20info%20about%20your%20products." target="_blank" class="fab fab-wa"><i class="fab fa-whatsapp"></i><span class="fab-label">Chat on WhatsApp</span></a>
+</div>
+
+<script>
+// ===== PRODUCTS DATA =====
+const products = [
+  {title:"MultiVitamins Liquid (AD3Gold)",cat:"vitamin",tag:"Vitamins & Minerals",img:"product1.png",composition:"Vitamin A 550,000 IU, Vitamin D3 110,000 IU, Vitamin E 1,000 IU, Vitamin B12 20 mcg, Biotin 20,000 mcg, Copper 50 mg, Selenium 200 mg, Zinc 100 mg (per 10 ml)",benefits:"Reconditioning of udder, Udder health & development, Supportive to Mastitis treatment, Improves immunity",dosage:"Large Animal: 10 ml/day | Small Animal: 5 ml/day",storage:"Keep in cool place, protect from direct sunlight, keep out of reach of children",pack:"1 Ltr"},
+  {title:"MultiVitamins Liquid (Multi Gold)",cat:"vitamin",tag:"Vitamins & Minerals",img:"product2.png",composition:"Vitamin A 500,000 IU, Vitamin D3 120,000 IU, Vitamin E 1,200 IU, Vitamin B12 20 mcg, Biotin 20,000 mcg, Copper 50 mg, Selenium 200 mg, Zinc 100 mg (per 10 ml)",benefits:"Reconditioning of udder, Udder health & development, Supportive to Mastitis treatment, Improves immunity",dosage:"Large Animals: 10 ml daily | Small Animals: 5 ml daily",storage:"Keep in cool place, protect from direct sunlight",pack:"1 Ltr"},
+  {title:"Calcium Suspension with Vitamins (Premium)",cat:"calcium",tag:"Calcium Supplement",img:"3.png",composition:"Per 100 ml: Calcium 12,000 mg, Phosphorus 6,000 mg, Zinc Glycinate 300 mg, Chromium 18 mg, Biotin 120 mcg, Copper 100 mg, Shatavari 1,000 mg, Jivanti 500 mg, Vitamin D3 10,000 IU, Vitamin A 50,000 IU, Vitamin B12 200 mg, Carbohydrate 30%",benefits:"Improves calcium levels, Improves milk production & overall animal health, Increases milk yield & maintains fat level, Improves skeletal & muscular growth, Maintains essential mineral levels",dosage:"Large Animals: 80–100 ml daily | Small Animals: 20–50 ml daily",storage:"Shake well before use. Keep in cool place, protect from direct sunlight",pack:"20 Ltr"},
+  {title:"Calcium Suspension with Vitamins (Mango)",cat:"calcium",tag:"Calcium Supplement",img:"product6.png",composition:"Per 100 ml: Calcium 10,000 mg, Phosphorus 5,000 mg, Zinc Glycinate 540 mg, Vitamin D3 40,000 IU, Vitamin A 150,000 IU, Vitamin B12 500 mcg, Manganese 270 mg, Mango Flavour",benefits:"Improves milk production & animal health, Increases milk yield & fat level, Improves skeletal & muscular growth, Maintains essential minerals",dosage:"Shake well. Large Animals: 80–100 ml daily | Small Animals: 20–50 ml daily",storage:"Keep in cool place, protect from direct sunlight",pack:"20 Ltr"},
+  {title:"Calcium Suspension with Minerals",cat:"calcium",tag:"Calcium Supplement",img:"product7.png",composition:"Per 100 ml: Calcium 6,000 mg, Phosphorus 3,000 mg, Zinc Glycinate 300 mg, Chromium 15 mg, Biotin 100 mg, Copper 120 mg, Vitamin D3 5,000 IU, Vitamin A 10,000 IU, Vitamin B12 500 mcg",benefits:"Improves milk production & animal health, Helps improve immunity, Maintains bone strength, Improves egg shell quality, Removes calcium & phosphorus deficiency",dosage:"Shake well. Large Animals: 80–100 ml daily | Small Animals: 20–50 ml daily",storage:"Keep in cool place, protect from direct sunlight",pack:"20 Ltr"},
+  {title:"Chelated Mineral Mixture",cat:"mineral",tag:"Chelated Minerals",img:"product8.png",composition:"Per 1 Kg: Vitamin A 700K IU, Vitamin D3 70K IU, Vitamin E 300 mg, Cobalt 150 mg, Copper 1,200 mg, Iron 1,500 mg, Zinc 9,600 mg, Calcium 350K mg, Phosphorus 175K mg, Ashwagandha 100 mg, Shatavari 200 mg, Live Yeast Culture 25×10 CFU, Live Lactobacillus 200m CFU",benefits:"Higher reproductive efficiency, Improves immune status, Higher growth & milk production, Prevention of nutritional deficiency, Improves digestive strength",dosage:"Cows/Buffalo: 50 gm/day | Calves: 30 gm/day | Poultry: 1 kg/100 kg feed",storage:"Store at temp not exceeding 30°C, protect from direct sunlight",pack:"25 Kg Pack"},
+  {title:"Milk Fat Enhancer",cat:"dairy",tag:"Dairy Supplement",img:"product9.png",composition:"Per 100 gm: Bypass Fat 20,000 mg, Protein 6,000 mg, Calcium 8,000 mg, Phosphorus 4,000 mg, Probiotic 5,500 mg, Enzymes 6,000 mg, Multivitamins 500,000 IU, Herbal 2,000 mg",benefits:"Enhances immunity, Improves milk quality & quantity, Better milk fat result, Better rumen microbial activity, Increased energy levels, Optimizes feed efficiency, Supports reproductive health",dosage:"50–100 gm per day during early lactation. Mix with feed or as directed by veterinarian",storage:"Store in cool and dark place, protect from direct sunlight. For animal use only",pack:"5 Kg Pack"},
+  {title:"Enzymes & Probiotic Powder",cat:"digestive",tag:"Digestive Health",img:"product10.png",composition:"Per 1 Kg: Live Yeast, Lactobacillus Sporogenes, Amino Acid, Liver Extract, Amylase, Protease, Pectinase, Lipase, Xylanase, Gluconase, Cellulase, Phytase",benefits:"Improved gut health, Enhanced immunity, Increased milk production, Better nutrient absorption, Reduced feed costs, Stress reduction",dosage:"Large Animals: 10–15 gm/day | Small Animals: 5–10 gm/day | Feed Mixing: 1–1.5 Kg/ton",storage:"Keep in cool place, protect from direct sunlight",pack:"1 Kg Pack"},
+  {title:"Bypass Fat",cat:"dairy",tag:"Dairy Supplement",img:"product11.png",composition:"Per 1 Kg: Bypass Fat 87%, Moisture 3%, Calcium 10%",benefits:"Milk Fat Enhancement, Increases milk yield, Increases milk fat content, Improves general body condition, Supports energy balance during lactation",dosage:"15 gm per Ltr milk production / animal / day",storage:"Keep in cool place, protect from direct sunlight",pack:"25 Kg Pack"},
+  {title:"Liver Tonic (GrowLiv)",cat:"vitamin",tag:"Health Supplement",img:"product3.png",composition:"Per 100 ml: Ferric Chloride 280 mg, Vitamin B1 15 mg, Vitamin B2 15 mg, Niacinamide 150 mg, Calcium 1 gm, Yeast Extract 150 mg, Choline Chloride 30 mg, Liver Extract Paste 500 mg, Amino Acid 300 mg",benefits:"Improves liver and kidney functions, Improves feed intake, Enhances overall health & performance, Reduces toxicity, Prevention of fatty liver & kidney syndromes",dosage:"Cow & Buffalo: 100 ml daily | Calves, Sheep & Goat: 10–30 ml daily",storage:"Keep in cool place, protect from direct sunlight",pack:"25 Ltr"},
+];
+
+let currentProductIndex = 0;
+
+// ===== BUILD PRODUCT GRID =====
+function buildProductGrid() {
+  const grid = document.getElementById('productsGrid');
+  if (!grid) return;
+  grid.innerHTML = products.map((p, i) => `
+    <div class="prod-card" data-cat="${p.cat}" onclick="openModal(${i})">
+      <div class="prod-img-wrap">
+        <img src="${p.img}" alt="${p.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="prod-img-placeholder" style="display:none;font-size:64px;align-items:center;justify-content:center;width:100%;height:100%">📦</div>
+        <div class="prod-badge">${p.tag}</div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-tag">${p.tag}</div>
+        <div class="prod-name">${p.title}</div>
+        <div class="prod-preview">${p.benefits.split(',')[0]} • ${p.benefits.split(',')[1]||''}</div>
+        <div class="prod-footer">
+          <div class="prod-pack"><i class="fas fa-box"></i> ${p.pack}</div>
+          <div class="prod-view"><i class="fas fa-eye"></i></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== FILTER =====
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.filter;
+    document.querySelectorAll('.prod-card').forEach(card => {
+      card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'block' : 'none';
+    });
+  });
+});
+
+// ===== MODAL =====
+function openModal(i) {
+  currentProductIndex = i;
+  const p = products[i];
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalCat').textContent = p.tag;
+  document.getElementById('modalBenefits').innerHTML = p.benefits.split(',').map(b => `✓ ${b.trim()}`).join('<br>');
+  document.getElementById('modalComposition').textContent = p.composition;
+  document.getElementById('modalDosage').textContent = p.dosage;
+  document.getElementById('modalStorage').textContent = p.storage;
+  document.getElementById('modalPresentation').textContent = p.pack;
+  const modalImg = document.getElementById('modalImg');
+  const modalPlaceholder = document.getElementById('modalPlaceholder');
+  modalImg.src = p.img;
+  modalImg.style.display = 'block';
+  modalPlaceholder.style.display = 'none';
+  modalImg.onerror = function(){ this.style.display='none'; modalPlaceholder.style.display='block'; };
+  switchTab('overview', document.querySelector('.mtab'));
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function navModal(dir) {
+  let next = currentProductIndex + dir;
+  if (next < 0) next = products.length - 1;
+  if (next >= products.length) next = 0;
+  openModal(next);
+}
+document.getElementById('productModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.mtab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ===== PAGE SYSTEM =====
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const map = {home:'Home',products:'Livestock',poultry:'Poultry',aqua:'Aquaculture',about:'About',contact:'Contact Us'};
+  document.querySelectorAll('.nav-link').forEach(l => {
+    if (l.textContent.trim().includes(map[name]?.split(' ')[0])) l.classList.add('active');
+  });
+  setTimeout(initReveal, 100);
+}
+
+// ===== MOBILE MENU =====
+function toggleMobile() {
+  const menu = document.getElementById('mobileMenu');
+  const hamburger = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  hamburger.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+
+// ===== NAV SCROLL =====
+let lastY = 0;
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  const cur = window.pageYOffset;
+  if (cur > 60) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+  lastY = cur;
+});
+
+// ===== SCROLL REVEAL =====
+function initReveal() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+  }, {threshold:.12});
+  els.forEach(el => io.observe(el));
+}
+
+// ===== HERO PARTICLES =====
+function createHeroParticles() {
+  const c = document.getElementById('heroParticles');
+  if (!c) return;
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'hero-particle';
+    const size = 3 + Math.random() * 6;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;bottom:${Math.random()*30}%;--pd:${8+Math.random()*12}s;--delay:${Math.random()*8}s`;
+    c.appendChild(p);
+  }
+}
+function createBubbles() {
+  const container = document.getElementById('aquaBubbles');
+  if (!container) return;
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 30 + Math.random()*80;
+    b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${6+Math.random()*8}s;--delay:${Math.random()*4}s`;
+    container.appendChild(b);
+  }
+}
+
+// ===== FORM =====
+function submitForm() {
+  const name = document.getElementById('cName')?.value;
+  const phone = document.getElementById('cPhone')?.value;
+  const msg = document.getElementById('cMessage')?.value;
+  if (!name || !phone || !msg) { alert('Please fill in all required fields.'); return; }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// ===== LOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    buildProductGrid();
+    createBubbles();
+    createHeroParticles();
+    initReveal();
+  }, 800);
+});
+
+// Also init reveal on scroll
+window.addEventListener('scroll', initReveal, { passive: true });
+
+// ===== WHY US SLIDER =====
+let whySliderIndex = 0;
+let whySliderInterval;
+
+function whyShowSlide(n) {
+  const slides = document.querySelectorAll('.why-slider-item');
+  const dots = document.querySelectorAll('.why-slider-dot');
+  if (n >= slides.length) whySliderIndex = 0;
+  if (n < 0) whySliderIndex = slides.length - 1;
+  slides.forEach(slide => slide.style.opacity = '0');
+  dots.forEach(dot => {
+    dot.style.background = 'rgba(61,220,132,.3)';
+    dot.style.transform = 'scale(1)';
+  });
+  slides[whySliderIndex].style.opacity = '1';
+  dots[whySliderIndex].style.background = '#3ddc84';
+  dots[whySliderIndex].style.transform = 'scale(1.2)';
+}
+
+function whyGoToSlide(n) {
+  whySliderIndex = n;
+  whyShowSlide(whySliderIndex);
+  clearInterval(whySliderInterval);
+  whyAutoSlide();
+}
+
+function whyAutoSlide() {
+  whySliderInterval = setInterval(() => {
+    whySliderIndex++;
+    whyShowSlide(whySliderIndex);
+  }, 5000);
+}
+
+// Initialize why slider
+setTimeout(() => {
+  whyShowSlide(0);
+  whyAutoSlide();
+}, 500);
+</script>
+</body>
+</html>
